@@ -91,6 +91,14 @@ h2{margin:0;font-size:1.25rem}
 .checks li::before{content:"✓";color:var(--green);font-weight:700;margin-right:8px}
 .note{font-size:.82rem!important;color:var(--sub)}
 .tip{margin:6px 0 0;padding:10px 12px;background:var(--soft);border-radius:10px;font-size:.88rem}
+.inapp{display:none;margin:14px 0 0;padding:14px 16px;background:#fff6ea;border:2px solid #d9a46a;border-radius:12px;max-width:52em}
+.inapp.show{display:block}
+.inapp p{margin:0}
+.inapp .inapp-title{font-weight:700;color:#7a3d12}
+.inapp .button{display:inline-block;margin:10px 0 8px;text-decoration:none}
+.inapp .inapp-help{font-size:.86rem;color:var(--sub)}
+.inapp.flash{animation:flash 1.2s ease 2}
+@keyframes flash{50%{box-shadow:0 0 0 6px #f3c58f}}
 @media(max-width:600px){
   .shell{width:calc(100% - 26px)}.mast{padding:17px 0}.filters{gap:10px}.seg button{padding:7px 12px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choose{padding:8px}
@@ -115,6 +123,12 @@ h2{margin:0;font-size:1.25rem}
 <main class="shell" id="main">
   <header class="mast"><div class="mast-top"><p class="brand">発達支援ほほえみ</p><button class="button howto-btn" type="button" id="howto"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 3.9"/><path d="M12 17.2h.01"/></svg>使い方</button></div><h1>絵カードを選んで印刷</h1>
     <p class="lead">使いたい絵を選んでください。男の子版と女の子版を組み合わせて、選んだ順にA4用紙に4枚ずつ印刷できます。</p>
+    <div class="inapp" id="inapp" role="status">
+      <p class="inapp-title">LINEなどのアプリの中で開いているため、このままでは印刷できません。</p>
+      <p>Safari・Chromeなどのブラウザで開いてください。選んだカードはそのまま引きつがれます。</p>
+      <a class="button primary" id="inapp-open" href="./">ブラウザで開く</a>
+      <p class="inapp-help">開かないときは、画面のメニュー（共有ボタンや「︙」）から「Safariで開く」または「ブラウザで開く」を選んでください。</p>
+    </div>
   </header>
   <section class="filters" aria-label="カードを絞り込む">
     <div><span class="control-label" id="v-label">イラスト</span><div class="seg" id="versions" role="group" aria-labelledby="v-label">
@@ -168,6 +182,22 @@ h2{margin:0;font-size:1.25rem}
 const cards = JSON.parse(document.getElementById('catalog').textContent);
 const byKey = new Map(cards.map(card => [card.key,card]));
 const chosen = new Map();
+const ua = navigator.userAgent;
+const isLINE = /\bLine\//i.test(ua);
+const inApp = isLINE || /Instagram|FBAN|FBAV|FB_IAB|MicroMessenger/i.test(ua);
+const params = new URLSearchParams(location.search);
+for (const part of (params.get('cards') || '').split(',')) {
+  const [key, n] = part.split('.');
+  if (byKey.has(key)) chosen.set(key, Math.min(Math.max(parseInt(n || '1', 10) || 1, 1), 20));
+}
+if (!inApp && (params.has('cards') || params.has('openExternalBrowser'))) history.replaceState(null, '', location.pathname);
+function browserURL(){
+  const u = new URL(location.pathname, location.origin);
+  u.searchParams.set('openExternalBrowser', '1');
+  const sel = Array.from(chosen, ([k, q]) => q > 1 ? k + '.' + q : k).join(',');
+  if (sel) u.searchParams.set('cards', sel);
+  return u.toString();
+}
 const get = id => document.getElementById(id);
 let version = 'all';
 const aliases = [
@@ -223,7 +253,7 @@ function layout(container,cls,list){
 function update(focusKey,focusAction){
   drawGrid(focusKey,focusAction);const list=selectedCards();
   get('count').textContent='選んだカード　'+list.length+'枚';get('page-count').textContent='A4用紙 '+Math.ceil(list.length/4)+'枚';
-  get('review').disabled=get('clear').disabled=!list.length;layout(get('print-pages'),'paper',list);
+  get('review').disabled=get('clear').disabled=!list.length;if(inApp)history.replaceState(null,'',browserURL());layout(get('print-pages'),'paper',list);
 }
 get('versions').addEventListener('click',e=>{const b=e.target.closest('button[data-version]');if(!b)return;version=b.dataset.version;for(const k of get('versions').querySelectorAll('button'))k.setAttribute('aria-pressed',String(k===b));drawGrid();});
 get('category').addEventListener('change',()=>drawGrid());get('query').addEventListener('input',()=>drawGrid());
@@ -242,10 +272,19 @@ get('close').addEventListener('click',()=>get('dialog').close());
 get('howto').addEventListener('click',()=>{get('howto-dialog').showModal();get('howto-dialog').scrollTop=0;});
 for(const id of ['howto-close','howto-ok'])get(id).addEventListener('click',()=>get('howto-dialog').close());
 get('print').addEventListener('click',async()=>{
-  get('dialog').close();const imgs=Array.from(get('print-pages').querySelectorAll('img'));
+  get('dialog').close();
+  if(inApp){const box=get('inapp');box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash');box.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const imgs=Array.from(get('print-pages').querySelectorAll('img'));
+  if(imgs.every(im=>im.complete&&im.naturalWidth)){window.print();return;}
   await Promise.all(imgs.map(im=>im.decode().catch(()=>{})));
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));window.print();
 });
+if(inApp){
+  get('inapp').classList.add('show');
+  if(!isLINE)get('inapp-open').style.display='none';
+  get('inapp-open').addEventListener('click',e=>{e.preventDefault();location.href=browserURL();});
+}
 update();
+if(isLINE&&!params.has('openExternalBrowser'))location.replace(browserURL());
 </script>
 </body></html>
