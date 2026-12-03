@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#28594f">
+<meta name="robots" content="noindex">
+<meta name="description" content="使いたい絵カードを選ぶだけで、A4用紙に4枚ずつ印刷できます。男の子版・女の子版の全60枚。返事・気持ち・生活・予定・参加の5つの場面から選べます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="絵カードを選んで印刷｜発達支援ほほえみ">
+<meta property="og:description" content="使いたい絵を選ぶだけで、A4用紙に4枚ずつ印刷できます。男の子版・女の子版の全60枚。">
+<meta property="og:url" content="https://hohoemi2018.github.io/tokuten/picture-cards/">
+<meta property="og:image" content="https://hohoemi2018.github.io/tokuten/picture-cards/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<title>ほほえみ｜絵カードを選んで印刷</title>
+<style>
+:root{--paper:#f9f7f1;--surface:#fff;--ink:#243b36;--sub:#536761;--green:#28594f;--soft:#e3eee8;--line:#ccd8ce;--focus:#985222;--max:1170px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"BIZ UDPGothic","Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.6}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button:disabled{cursor:default;opacity:.48}
+.shell{width:min(var(--max),calc(100% - 44px));margin:0 auto}
+.mast{border-top:6px solid var(--green);padding:23px 0 26px}
+.brand{margin:0 0 7px;color:var(--green);font-weight:700;font-size:.87rem;letter-spacing:.04em}
+h1{font-size:clamp(1.8rem,4.3vw,3.65rem);line-height:1.2;letter-spacing:-.045em;margin:0 0 11px}
+.lead{margin:0;max-width:52em;color:var(--sub)}
+.filters{border-block:1px solid var(--line);padding:16px 0;display:flex;flex-wrap:wrap;align-items:end;gap:12px 20px}
+.control-label{display:block;font-size:.78rem;line-height:1.5;margin-bottom:5px;font-weight:700;color:var(--sub)}
+.seg{display:inline-flex;gap:2px;border-radius:10px;padding:3px;background:#e9ede6}
+.seg button{border:0;border-radius:8px;background:transparent;padding:7px 14px;color:var(--sub);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--green);color:white}
+select,input[type=search]{height:42px;background:white;border:1px solid #aebfb5;padding:6px 10px;border-radius:8px;color:var(--ink)}
+select{min-width:165px}
+.search{flex:1 1 180px;max-width:345px}
+.search input{width:100%}
+#results{margin:18px 0 12px;color:var(--sub);font-weight:700;font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(163px,1fr));gap:13px;margin-bottom:130px}
+.tile{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start;transition:border-color .15s,box-shadow .15s}
+.tile.selected{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.choose{width:100%;position:relative;display:flex;flex-direction:column;align-items:stretch;border:0;background:transparent;padding:10px 11px 12px;color:var(--ink);text-align:left}
+.choose:focus-visible{outline-offset:-4px}
+.tile-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.version{font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:10px;color:#345d70;background:#e6f0f4}
+.version.girl{color:#73521b;background:#fbefd1}
+.tick{width:23px;height:23px;border-radius:7px;border:1.5px solid #90a79c;color:transparent;display:inline-grid;place-items:center;font-size:.9rem;font-weight:700}
+.selected .tick{color:white;background:var(--green);border-color:var(--green)}
+.art{height:auto;aspect-ratio:1.35;max-height:150px;width:100%;object-fit:contain;margin:5px 0 7px}
+.word{font-weight:700;line-height:1.4;font-size:clamp(.96rem,1.75vw,1.11rem)}
+.counter{display:flex;align-items:center;justify-content:space-between;padding:4px 10px 8px;font-size:.83rem;gap:5px}
+.counter button{background:#edf2ec;border:1px solid var(--line);border-radius:6px;color:var(--green);width:32px;height:30px;line-height:1;font-weight:700}
+.empty{grid-column:1/-1;color:var(--sub);padding:10px 0}
+.dock{position:fixed;z-index:2;bottom:0;left:0;right:0;background:#f9fbf6;border-top:1px solid #b7c8be;box-shadow:0 -4px 18px #2343380b;padding:12px 0 max(12px,env(safe-area-inset-bottom))}
+.dock-row,.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.count{margin:0;font-weight:700}.paper-count{font-size:.82rem;color:var(--sub)}
+.actions{display:flex;gap:10px;align-items:center}
+.button{border:1px solid #9fb2a6;background:white;color:var(--green);font-weight:700;padding:9px 15px;border-radius:9px}
+.primary{background:var(--green);border-color:var(--green);color:white}
+dialog{width:min(650px,calc(100% - 24px));max-height:90vh;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:0;color:var(--ink)}
+dialog::backdrop{background:#1d342cb3}
+.dialog-head{position:sticky;top:0;background:var(--paper);padding:15px 19px 9px;border-bottom:1px solid var(--line);z-index:1}
+h2{margin:0;font-size:1.25rem}
+.dialog-body{padding:12px 18px 17px}
+.dialog-body>p{margin:0 0 10px;color:var(--sub);font-size:.9rem}
+.pre-page{position:relative;background:#fff;aspect-ratio:210/297;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));border:1px solid var(--line);width:min(100%,415px);margin:11px auto}
+.pre-page::before,.pre-page::after,.paper::before,.paper::after{content:"";position:absolute;pointer-events:none;z-index:1}
+.pre-page::before{left:50%;top:1.4%;bottom:1.4%;border-left:1px dashed #98a49d}
+.pre-page::after{top:50%;left:2%;right:2%;border-top:1px dashed #98a49d}
+.slot{min-width:0;min-height:0;overflow:hidden;background:white}
+.slot img{display:block;width:100%;height:100%;object-fit:fill}
+.dialog-actions{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px 18px;display:flex;justify-content:flex-end}
+#print-pages{display:none}
+@media(max-width:600px){
+  .shell{width:calc(100% - 26px)}.mast{padding:17px 0}.filters{gap:10px}.seg button{padding:7px 12px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choose{padding:8px}
+  .dock-row{align-items:center}.actions{gap:6px}.actions .button{font-size:.8rem;padding:9px}
+  .count{font-size:.9rem}.search{max-width:none}.filters select{min-width:135px}
+}
+@page{size:A4 portrait;margin:0}
+@media print{
+  html,body{width:210mm;margin:0!important;padding:0!important;background:white}
+  body>*:not(#print-pages){display:none!important}
+  #print-pages{display:block!important;width:210mm;margin:0;padding:0}
+  .paper{margin:0;padding:0;width:210mm;height:297mm;position:relative;display:grid;grid-template-columns:105mm 105mm;grid-template-rows:148.5mm 148.5mm;overflow:hidden;break-inside:avoid;break-after:page}
+  .paper:last-child{break-after:auto}
+  .paper::before{left:105mm;top:4mm;bottom:4mm;border-left:.18mm dashed #8c9691}
+  .paper::after{top:148.5mm;left:4mm;right:4mm;border-top:.18mm dashed #8c9691}
+  .slot{width:105mm;height:148.5mm}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main class="shell" id="main">
+  <header class="mast"><p class="brand">発達支援ほほえみ</p><h1>絵カードを選んで印刷</h1>
+    <p class="lead">使いたい絵を選んでください。男の子版と女の子版を組み合わせて、選んだ順にA4用紙に4枚ずつ印刷できます。</p>
+  </header>
+  <section class="filters" aria-label="カードを絞り込む">
+    <div><span class="control-label" id="v-label">イラスト</span><div class="seg" id="versions" role="group" aria-labelledby="v-label">
+      <button type="button" data-version="all" aria-pressed="true">すべて</button>
+      <button type="button" data-version="boy" aria-pressed="false">男の子</button>
+      <button type="button" data-version="girl" aria-pressed="false">女の子</button>
+    </div></div>
+    <label><span class="control-label">場面</span><select id="category"><option value="">すべての場面</option></select></label>
+    <label class="search"><span class="control-label">ことばを探す</span><input id="query" type="search" placeholder="例　てつだって、トイレ" autocomplete="off"></label>
+  </section>
+  <p id="results" aria-live="polite"></p><div class="grid" id="grid"></div>
+  <noscript>この画面で選んで印刷するには、ブラウザーのJavaScriptを有効にしてください。個別PDFもお使いいただけます。</noscript>
+</main>
+<footer class="dock"><div class="shell dock-row"><div aria-live="polite">
+  <p class="count" id="count">選んだカード　0枚</p><div class="paper-count" id="page-count">A4用紙 0枚</div>
+</div><div class="actions"><button class="button" type="button" id="clear" disabled>選択を解除</button>
+  <button class="button primary" type="button" id="review" disabled>印刷プレビュー</button></div></div></footer>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">印刷プレビュー</h2>
+  <button class="button" type="button" id="close">閉じる</button></div>
+  <div class="dialog-body"><p id="preview-summary"></p><p>A4縦・倍率100％で印刷します。余白は「なし」、ヘッダーとフッターはオフを選び、中央の点線で切ってください。</p><div id="preview"></div></div>
+  <div class="dialog-actions"><button class="button primary" type="button" id="print">印刷する</button></div>
+</dialog>
+<div id="print-pages" aria-hidden="true"></div>
+<script type="application/json" id="catalog">[{"key":"boy-01","number":1,"label":"はい","category":"返事・お願い","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-01.webp","print":"img/print/boy-01.jpg"},{"key":"girl-01","number":1,"label":"はい","category":"返事・お願い","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-01.webp","print":"img/print/girl-01.jpg"},{"key":"boy-02","number":2,"label":"いいえ","category":"返事・お願い","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-02.webp","print":"img/print/boy-02.jpg"},{"key":"girl-02","number":2,"label":"いいえ","category":"返事・お願い","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-02.webp","print":"img/print/girl-02.jpg"},{"key":"boy-03","number":3,"label":"これが いい","category":"返事・お願い","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-03.webp","print":"img/print/boy-03.jpg"},{"key":"girl-03","number":3,"label":"これが いい","category":"返事・お願い","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-03.webp","print":"img/print/girl-03.jpg"},{"key":"boy-04","number":4,"label":"てつだって","category":"返事・お願い","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-04.webp","print":"img/print/boy-04.jpg"},{"key":"girl-04","number":4,"label":"てつだって","category":"返事・お願い","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-04.webp","print":"img/print/girl-04.jpg"},{"key":"boy-05","number":5,"label":"まって","category":"返事・お願い","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-05.webp","print":"img/print/boy-05.jpg"},{"key":"girl-05","number":5,"label":"まって","category":"返事・お願い","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-05.webp","print":"img/print/girl-05.jpg"},{"key":"boy-06","number":6,"label":"やめて","category":"返事・お願い","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-06.webp","print":"img/print/boy-06.jpg"},{"key":"girl-06","number":6,"label":"やめて","category":"返事・お願い","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-06.webp","print":"img/print/girl-06.jpg"},{"key":"boy-07","number":7,"label":"うれしい","category":"気持ち・やりとり","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-07.webp","print":"img/print/boy-07.jpg"},{"key":"girl-07","number":7,"label":"うれしい","category":"気持ち・やりとり","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-07.webp","print":"img/print/girl-07.jpg"},{"key":"boy-08","number":8,"label":"かなしい","category":"気持ち・やりとり","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-08.webp","print":"img/print/boy-08.jpg"},{"key":"girl-08","number":8,"label":"かなしい","category":"気持ち・やりとり","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-08.webp","print":"img/print/girl-08.jpg"},{"key":"boy-09","number":9,"label":"わからない","category":"気持ち・やりとり","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-09.webp","print":"img/print/boy-09.jpg"},{"key":"girl-09","number":9,"label":"わからない","category":"気持ち・やりとり","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-09.webp","print":"img/print/girl-09.jpg"},{"key":"boy-10","number":10,"label":"もういちど いって","category":"気持ち・やりとり","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-10.webp","print":"img/print/boy-10.jpg"},{"key":"girl-10","number":10,"label":"もういちど いって","category":"気持ち・やりとり","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-10.webp","print":"img/print/girl-10.jpg"},{"key":"boy-11","number":11,"label":"かして","category":"気持ち・やりとり","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-11.webp","print":"img/print/boy-11.jpg"},{"key":"girl-11","number":11,"label":"かして","category":"気持ち・やりとり","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-11.webp","print":"img/print/girl-11.jpg"},{"key":"boy-12","number":12,"label":"ありがとう","category":"気持ち・やりとり","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-12.webp","print":"img/print/boy-12.jpg"},{"key":"girl-12","number":12,"label":"ありがとう","category":"気持ち・やりとり","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-12.webp","print":"img/print/girl-12.jpg"},{"key":"boy-13","number":13,"label":"トイレに いきたい","category":"体・生活","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-13.webp","print":"img/print/boy-13.jpg"},{"key":"girl-13","number":13,"label":"トイレに いきたい","category":"体・生活","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-13.webp","print":"img/print/girl-13.jpg"},{"key":"boy-14","number":14,"label":"おみずが のみたい","category":"体・生活","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-14.webp","print":"img/print/boy-14.jpg"},{"key":"girl-14","number":14,"label":"おみずが のみたい","category":"体・生活","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-14.webp","print":"img/print/girl-14.jpg"},{"key":"boy-15","number":15,"label":"いたい","category":"体・生活","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-15.webp","print":"img/print/boy-15.jpg"},{"key":"girl-15","number":15,"label":"いたい","category":"体・生活","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-15.webp","print":"img/print/girl-15.jpg"},{"key":"boy-16","number":16,"label":"おとが おおきい","category":"体・生活","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-16.webp","print":"img/print/boy-16.jpg"},{"key":"girl-16","number":16,"label":"おとが おおきい","category":"体・生活","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-16.webp","print":"img/print/girl-16.jpg"},{"key":"boy-17","number":17,"label":"てを あらう","category":"体・生活","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-17.webp","print":"img/print/boy-17.jpg"},{"key":"girl-17","number":17,"label":"てを あらう","category":"体・生活","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-17.webp","print":"img/print/girl-17.jpg"},{"key":"boy-18","number":18,"label":"くつを はく","category":"体・生活","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-18.webp","print":"img/print/boy-18.jpg"},{"key":"girl-18","number":18,"label":"くつを はく","category":"体・生活","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-18.webp","print":"img/print/girl-18.jpg"},{"key":"boy-19","number":19,"label":"いま","category":"予定・活動","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-19.webp","print":"img/print/boy-19.jpg"},{"key":"girl-19","number":19,"label":"いま","category":"予定・活動","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-19.webp","print":"img/print/girl-19.jpg"},{"key":"boy-20","number":20,"label":"つぎ","category":"予定・活動","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-20.webp","print":"img/print/boy-20.jpg"},{"key":"girl-20","number":20,"label":"つぎ","category":"予定・活動","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-20.webp","print":"img/print/girl-20.jpg"},{"key":"boy-21","number":21,"label":"あとで","category":"予定・活動","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-21.webp","print":"img/print/boy-21.jpg"},{"key":"girl-21","number":21,"label":"あとで","category":"予定・活動","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-21.webp","print":"img/print/girl-21.jpg"},{"key":"boy-22","number":22,"label":"おしまい","category":"予定・活動","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-22.webp","print":"img/print/boy-22.jpg"},{"key":"girl-22","number":22,"label":"おしまい","category":"予定・活動","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-22.webp","print":"img/print/girl-22.jpg"},{"key":"boy-23","number":23,"label":"かたづけ","category":"予定・活動","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-23.webp","print":"img/print/boy-23.jpg"},{"key":"girl-23","number":23,"label":"かたづけ","category":"予定・活動","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-23.webp","print":"img/print/girl-23.jpg"},{"key":"boy-24","number":24,"label":"おやつ","category":"予定・活動","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-24.webp","print":"img/print/boy-24.jpg"},{"key":"girl-24","number":24,"label":"おやつ","category":"予定・活動","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-24.webp","print":"img/print/girl-24.jpg"},{"key":"boy-25","number":25,"label":"いっしょに やる","category":"参加・休憩","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-25.webp","print":"img/print/boy-25.jpg"},{"key":"girl-25","number":25,"label":"いっしょに やる","category":"参加・休憩","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-25.webp","print":"img/print/girl-25.jpg"},{"key":"boy-26","number":26,"label":"みている","category":"参加・休憩","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-26.webp","print":"img/print/boy-26.jpg"},{"key":"girl-26","number":26,"label":"みている","category":"参加・休憩","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-26.webp","print":"img/print/girl-26.jpg"},{"key":"boy-27","number":27,"label":"いまは しない","category":"参加・休憩","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-27.webp","print":"img/print/boy-27.jpg"},{"key":"girl-27","number":27,"label":"いまは しない","category":"参加・休憩","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-27.webp","print":"img/print/girl-27.jpg"},{"key":"boy-28","number":28,"label":"じぶんで やる","category":"参加・休憩","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-28.webp","print":"img/print/boy-28.jpg"},{"key":"girl-28","number":28,"label":"じぶんで やる","category":"参加・休憩","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-28.webp","print":"img/print/girl-28.jpg"},{"key":"boy-29","number":29,"label":"もう 1かい","category":"参加・休憩","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-29.webp","print":"img/print/boy-29.jpg"},{"key":"girl-29","number":29,"label":"もう 1かい","category":"参加・休憩","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-29.webp","print":"img/print/girl-29.jpg"},{"key":"boy-30","number":30,"label":"やすみたい","category":"参加・休憩","gender":"boy","genderLabel":"男の子","thumb":"img/thumb/boy-30.webp","print":"img/print/boy-30.jpg"},{"key":"girl-30","number":30,"label":"やすみたい","category":"参加・休憩","gender":"girl","genderLabel":"女の子","thumb":"img/thumb/girl-30.webp","print":"img/print/girl-30.jpg"}]</script>
+<script>
+'use strict';
+const cards = JSON.parse(document.getElementById('catalog').textContent);
+const byKey = new Map(cards.map(card => [card.key,card]));
+const chosen = new Map();
+const get = id => document.getElementById(id);
+let version = 'all';
+const aliases = [
+  '肯定 うん','否定 いや','選ぶ これがいい','手伝って 助けて','待って','止めて やめて',
+  '嬉しい 楽しい','悲しい','分からない','もう一度言って 聞き返す','貸して','有難う お礼',
+  '便所 お手洗い 行きたい','お水 飲みたい 水分','痛い','音が大きい うるさい','手を洗う 手洗い','靴を履く くつをはく',
+  '今','次','後で','終わり おしまい','片付け お片付け','お菓子 おやつ',
+  '一緒にやる','見ている 見学','今はしない','自分でやる','もう一回 もういっかい もっと','休みたい 休憩'
+];
+function normalized(value){return String(value).normalize('NFKC').replace(/[\s　]/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));}
+function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
+function button(label,cls){const b=el('button',cls,label);b.type='button';return b;}
+for(const name of new Set(cards.map(c=>c.category))){const opt=el('option','',name);opt.value=name;get('category').append(opt);}
+function shownCards(){
+  const cat=get('category').value, q=normalized(get('query').value);
+  return cards.filter(c=>(version==='all'||c.gender===version)&&(!cat||c.category===cat)&&
+    (!q||normalized([c.label,c.category,aliases[c.number-1]].join(' ')).includes(q)));
+}
+function drawGrid(focusKey,focusAction){
+  const visible=shownCards(), frag=document.createDocumentFragment();
+  for(const c of visible){
+    const qty=chosen.get(c.key)||0;
+    const tile=el('article','tile'+(qty?' selected':''));
+    const pick=button('','choose');pick.dataset.key=c.key;pick.dataset.action='pick';
+    pick.setAttribute('aria-label',c.label+'・'+c.genderLabel+'版');pick.setAttribute('aria-pressed',String(qty>0));
+    const head=el('span','tile-head');head.append(el('span','version '+c.gender,c.genderLabel),el('span','tick','✓'));
+    const art=el('img','art');art.src=c.thumb;art.alt='';art.loading='lazy';
+    pick.append(head,art,el('span','word',c.label));tile.append(pick);
+    if(qty){
+      const ctr=el('div','counter');
+      for(const [action,text,aria] of [['minus','−','1枚減らす'],['plus','＋','1枚増やす']]){
+        const b=button(text,'');b.dataset.key=c.key;b.dataset.action=action;b.setAttribute('aria-label',c.label+'・'+c.genderLabel+'版を'+aria);
+        if(action==='plus')ctr.append(el('span','',qty+'枚'));ctr.append(b);
+      }
+      tile.append(ctr);
+    }
+    frag.append(tile);
+  }
+  if(!visible.length)frag.append(el('p','empty','該当するカードがありません。言葉や場面を変えてみてください。'));
+  get('grid').replaceChildren(frag);get('results').textContent=visible.length+'枚を表示';
+  if(focusKey){const pat='[data-key="'+focusKey+'"]';const node=get('grid').querySelector(pat+'[data-action="'+focusAction+'"]')||get('grid').querySelector(pat);if(node)node.focus({preventScroll:true});}
+}
+function selectedCards(){const list=[];for(const [key,qty] of chosen)for(let i=0;i<qty;i++)list.push(byKey.get(key));return list;}
+function layout(container,cls,list){
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<list.length;i+=4){
+    const page=el('div',cls);
+    for(let j=0;j<4;j++){const box=el('div','slot'),c=list[i+j];if(c){const im=el('img');im.src=c.print;im.alt=c.label+'（'+c.genderLabel+'版）';box.append(im);}page.append(box);}
+    frag.append(page);
+  }
+  container.replaceChildren(frag);
+}
+function update(focusKey,focusAction){
+  drawGrid(focusKey,focusAction);const list=selectedCards();
+  get('count').textContent='選んだカード　'+list.length+'枚';get('page-count').textContent='A4用紙 '+Math.ceil(list.length/4)+'枚';
+  get('review').disabled=get('clear').disabled=!list.length;layout(get('print-pages'),'paper',list);
+}
+get('versions').addEventListener('click',e=>{const b=e.target.closest('button[data-version]');if(!b)return;version=b.dataset.version;for(const k of get('versions').querySelectorAll('button'))k.setAttribute('aria-pressed',String(k===b));drawGrid();});
+get('category').addEventListener('change',()=>drawGrid());get('query').addEventListener('input',()=>drawGrid());
+get('grid').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-key]');if(!b)return;const {key,action}=b.dataset;const old=chosen.get(key)||0;
+  const qty=action==='pick'?(old?0:1):old+(action==='plus'?1:-1);
+  if(qty>0)chosen.set(key,qty);else chosen.delete(key);update(key,action);
+});
+get('clear').addEventListener('click',()=>{chosen.clear();update();});
+get('review').addEventListener('click',()=>{
+  const list=selectedCards();if(!list.length)return;
+  get('preview-summary').textContent='選んだ'+list.length+'枚を、A4用紙'+Math.ceil(list.length/4)+'枚に並べました。';
+  layout(get('preview'),'pre-page',list);get('dialog').showModal();
+});
+get('close').addEventListener('click',()=>get('dialog').close());
+get('print').addEventListener('click',async()=>{
+  get('dialog').close();const imgs=Array.from(get('print-pages').querySelectorAll('img'));
+  await Promise.all(imgs.map(im=>im.decode().catch(()=>{})));
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));window.print();
+});
+update();
+</script>
+</body></html>
