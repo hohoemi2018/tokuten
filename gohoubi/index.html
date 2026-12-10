@@ -40,6 +40,21 @@ button{cursor:pointer}
 </header>
 
 <style>
+.linebar{max-width:1080px;margin:0 auto 18px;padding:0 max(5vw,16px)}
+.linebar div{padding:14px 16px;border-radius:14px;border:1.5px solid var(--rose);background:var(--panel);font-size:14.5px;line-height:1.7}
+.linebar p{margin:0 0 8px}
+.linebar a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:12px;background:var(--rose);color:var(--roseInk);font-weight:700;text-decoration:none}
+.linebar small{display:block;margin-top:8px;color:var(--sub);font-size:13.5px}
+</style>
+<aside class="linebar" id="lineBar" hidden>
+  <div>
+    <p><b>LINEの中で開いています。</b>カードをひくことはこのままできますが、PDF・画像の保存や印刷は、Safari や Chrome などのブラウザで開くとできます。</p>
+    <a id="lineOpen" href="?openExternalBrowser=1">ブラウザで開き直す</a>
+    <small>切り替わらないときは、画面の「…」のメニューから「ブラウザで開く」を選んでください（メニューの場所は、右上・右下など機種によって違います）。</small>
+  </div>
+</aside>
+
+<style>
 .stage{display:grid;gap:clamp(22px,4vw,48px);max-width:1080px;margin:0 auto;padding:0 max(5vw,16px) clamp(32px,5vw,56px)}
 @media(min-width:860px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,360px);align-items:start}}
 .table{display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -155,7 +170,8 @@ button{cursor:pointer}
         <li>心に残ったカードは「お気に入り」へ。ひとことを書き添えることもできます。</li>
         <li>PDF・画像で保存したり、印刷して手帳や机に置いたりできます。</li>
       </ol>
-      <p>LINEから開いて保存できないときは、右上のメニューから「ブラウザで開く」を選んでください。お気に入りとひとことは、この端末のブラウザの中だけに保存されます。</p>
+      <p>LINEから開いて保存できないときは、画面の「…」のメニューから「ブラウザで開く」を選んでください。メニューの場所（右上・右下など）は、スマホの機種やLINEのバージョンによって違います。</p>
+      <p>お気に入りとひとことは、この端末のブラウザの中だけに保存されます。</p>
     </details>
   </section>
 </main>
@@ -514,6 +530,7 @@ $('imgModal').addEventListener('click',e=>{if(e.target.id==='imgModal')$('imgMod
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('imgModal').hidden=true});
 window.addEventListener('afterprint',()=>{$('printArea').innerHTML=''});
 
+if(/ Line\//i.test(navigator.userAgent)){$('lineBar').hidden=false;$('lineOpen').href=location.origin+location.pathname+'?openExternalBrowser=1'}
 renderFavs();renderSeen();
 }
 </script>
