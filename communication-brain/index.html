@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>コミュニケーション脳アプリ - SBA実用ガイド</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .technique-nav {
+            margin-bottom: 20px;
+        }
+
+        .technique-nav h3 {
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .technique-btn {
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        .technique-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .technique-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .content-area {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            min-height: 600px;
+        }
+
+        .technique-content {
+            display: none;
+        }
+
+        .technique-content.active {
+            display: block;
+        }
+
+        .technique-title {
+            font-size: 1.8rem;
+            color: #2d3748;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .technique-description {
+            background: linear-gradient(135deg, #e8f4fd 0%, #f1f8ff 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .technique-tips {
+            margin-bottom: 25px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .tip-card {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .tip-card h4 {
+            color: #4a5568;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .tip-card p {
+            color: #718096;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .interactive-section {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .interactive-section h4 {
+            color: #c53030;
+            margin-bottom: 15px;
+        }
+
+        .quick-reference {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .reference-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 4px solid #667eea;
+        }
+
+        .reference-card h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .reference-list {
+            list-style: none;
+        }
+
+        .reference-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+        }
+
+        .reference-list li:last-child {
+            border-bottom: none;
+        }
+
+        .scale-visual {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f4fd 0%, #f1f8ff 100%);
+            border-radius: 10px;
+        }
+
+        .scale-point {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scale-point:hover {
+            transform: scale(1.2);
+            background: #764ba2;
+        }
+
+        .back-to-menu {
+            display: none;
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: white;
+            color: #5a4fb0;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* スマホ：スケーリングの数字を5個ずつ2段に並べる */
+            .scale-visual {
+                display: grid;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 12px 6px;
+                padding: 15px 10px;
+                justify-items: center;
+            }
+
+            .content-area {
+                padding: 20px;
+                min-height: 0;
+                scroll-margin-top: 10px;
+            }
+
+            .quick-reference {
+                grid-template-columns: 1fr;
+            }
+
+            .back-to-menu {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 コミュニケーション脳アプリ</h1>
+            <p>Solution Building Approach (SBA) 実用ガイド - あなたのコミュニケーションをサポートします</p>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="technique-nav">
+                    <h3>📚 SBA技法一覧</h3>
+                    <button class="technique-btn active" data-technique="overview">全体概要</button>
+                    <button class="technique-btn" data-technique="attitude">基本的姿勢</button>
+                    <button class="technique-btn" data-technique="values">価値観の棚上げ</button>
+                    <button class="technique-btn" data-technique="compliment">コンプリメント</button>
+                    <button class="technique-btn" data-technique="exception">例外という発想</button>
+                    <button class="technique-btn" data-technique="resource">リソースという考え</button>
+                    <button class="technique-btn" data-technique="goal">ウェルフォームドゴール</button>
+                    <button class="technique-btn" data-technique="scaling">スケーリング</button>
+                    <button class="technique-btn" data-technique="smallstep">スモールステップ</button>
+                    <button class="technique-btn" data-technique="useful">Useful であれ</button>
+                    <button class="technique-btn" data-technique="miracle">ミラクル・クエスチョン</button>
+                    <button class="technique-btn" data-technique="monitoring">セルフモニタリング</button>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <!-- 全体概要 -->
+                <div class="technique-content active" id="overview">
+                    <h2 class="technique-title">🌟 コミュニケーション脳 全体概要</h2>
+                    <div class="technique-description">
+                        <p><strong>Solution Building Approach (SBA)</strong>は、問題の原因探しよりも解決策の構築に焦点を当てたコミュニケーション手法です。相手の持つリソース（資源）を見つけ、小さな変化から大きな成果へと導きます。</p>
+                    </div>
+                    <div class="technique-tips">
+                        <h4>🎯 中心哲学</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card"><h4>うまくいっているなら</h4><p>直そうとするな</p></div>
+                            <div class="tip-card"><h4>うまくいったら</h4><p>それを繰り返せ</p></div>
+                            <div class="tip-card"><h4>うまくいかないなら</h4><p>何か違うことをせよ</p></div>
+                        </div>
+                    </div>
+                    <div class="interactive-section">
+                        <h4>💡 今日から始められること</h4>
+                        <p>まずは相手の話を「一歩後ろから」聞いてみましょう。相手の価値観を理解し、小さな「うまくいっている部分」を見つけることから始めます。</p>
+                    </div>
+                </div>
+
+                <!-- 基本的姿勢 -->
+                <div class="technique-content" id="attitude">
+                    <h2 class="technique-title">🤝 基本的姿勢</h2>
+                    <div class="technique-description">
+                        <p><strong>One Step Behind</strong>（一歩後ろから）と<strong>More Step Beyond</strong>（もっともっと先を目指す）、<strong>Not Knowing</strong>（知らないという姿勢）の使い分けが重要です。</p>
+                    </div>
+                    <div class="technique-tips">
+                        <h4>📍 姿勢の使い分け</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card"><h4>One Step Behind</h4><p>相談に乗る時。相手の話を聞き、理解することに徹する。</p></div>
+                            <div class="tip-card"><h4>More Step Beyond</h4><p>指導する時。相手の成長を促し、次のステップを示す。</p></div>
+                            <div class="tip-card"><h4>Not Knowing</h4><p>「教えてください」の姿勢。相手の専門性を尊重する。</p></div>
+                        </div>
+                    </div>
+                    <div class="interactive-section">
+                        <h4>🎯 実践のコツ</h4>
+                        <p>相手の状況を見て、今は「支える時」なのか「導く時」なのかを意識的に選択しましょう。迷った時は One Step Behind から始めることをおすすめします。</p>
+                    </div>
+                </div>
+
+                <!-- 価値観の棚上げ -->
+                <div class="technique-content" id="values">
+                    <h2 class="technique-title">⚖️ 価値観の棚上げ</h2>
+                    <div class="technique-description">
+                        <p>自分の価値観を一時的に横に置き、相手の視点や価値観を理解し尊重することで、より深いコミュニケーションが可能になります。</p>
+                    </div>
+                    <div class="technique-tips">
+                        <h4>🔄 棚上げの実践</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card"><h4>判断を保留する</h4><p>「それは間違っている」と思っても、まずは相手の考えを理解する</p></div>
+                            <div class="tip-card"><h4>好奇心を持つ</h4><p>「なぜそう思うのか」を純粋に知りたがる姿勢</p></div>
+                            <div class="tip-card"><h4>共感を示す</h4><p>同意しなくても、相手の気持ちは理解できることを伝える</p></div>
+                        </div>
+                    </div>
+                    <div class="interactive-section">
+                        <h4>💭 実践例</h4>
+                        <p>相手：「勉強なんて意味がない」<br>
+                        あなた：「勉強に意味を感じられないんですね。どんな時にそう感じるようになったのですか？」</p>
+                    </div>
+                </div>
+
+                <!-- コンプリメント -->
+                <div class="technique-content" id="compliment">
+                    <h2 class="technique-title">✨ コンプリメント</h2>
+                    <div class="technique-description">
+                        <p>相手の良い部分や努力を認め、承認することで自己肯定感を高め、関係性を深めます。直接的・間接的・感謝の3つの方法があります。</p>
+                    </div>
+                    <div class="technique-tips">
+                        <h4>🎨 コンプリメントの種類</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card"><h4>直接的コンプリメント</h4><p>「よくがんばりましたね」「素晴らしい考えですね」</p></div>
+                            <div class="tip-card"><h4>間接的コンプリメント</h4><p>「お母さんが心配するのも分かります」</p></div>
+                            <div class="tip-card"><h4>感謝を伝える</h4><p>「教えてくれてありがとう」「話してくれて嬉しいです」</p></div>
+                        </div>
+                    </div>
+                    <div class="interactive-section">
+                        <h4>⚠️ 注意点</h4>
+                        <p>コンプリメントは相手の価値観に合わせることが大切です。相手が重視していないことを褒めても効果は薄いので、まずは相手の価値観を理解しましょう。</p>
+                    </div>
+                </div>
+
+                <!-- 例外という発想 -->
+                <div class="technique-content" id="exception">
+                    <h2 class="technique-title">🌈 例外という発想</h2>
+                    <div class="technique-description">
+                        <p>どんな問題にも「ちょっとマシ」「ちょっと楽」な時間（例外）は必ずあります。この例外を見つけ、増幅することで解決への道筋を作ります。</p>
+                    </div>
+                    <div class="technique-tips">
+                        <h4>🔍 例外を見つける質問</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card"><h4>時期を特定</h4><p>「最近、ちょっとマシだった日はいつですか？」</p></div>
+                            <div class="tip-card"><h4>詳細を聞く</h4><p>「その時は何が違っていましたか？」</p></div>
+                            <div class="tip-card"><h4>リソースを探る</h4><p>「どうやってそれを実現できたのでしょう？」</p></div>
+                        </div>
+                    </div>
+                    <div class="interactive-section">
+                        <h4>⭐ 例外の活用法</h4>
+                        <p>例外を見つけたら、それを複数見つけ、増幅し、つなげていきます。小さな例外の積み重ねが大きな変化につながります。</p>
+                    </div>
+                </div>
+
+                <!-- リソースという考え -->
+                <div class="technique-content" id="resource">
+                    <h2 class="technique-title">💎 リソースという考え</h2>
+                    <div class="technique-description">
+                        <p>例外を増やすために役立つ物事をリソース（資源）と呼びます。6つの種類のリソースを意識的に探し、活用することが重要です。</p>
+                    </div>
+                    <div class="technique-tips">
+                        <h4>🎯 6つのリソース</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card"><h4>①考え方を変える</h4><p>物事の捉え方や視点を変える</p></div>
+                            <div class="tip-card"><h4>②やり方を変える</h4><p>行動パターンや方法を変える</p></div>
+                            <div class="tip-card"><h4>③現在の価値観</h4><p>今大切にしていること</p></div>
+                            <div class="tip-card"><h4>④将来の価値観</h4><p>将来実現したいこと</p></div>
+                            <div class="tip-card"><h4>⑤社会的資源</h4><p>人のつながりや支援制度</p></div>
+                            <div class="tip-card"><h4>⑥モノ</h4><p>お守り、思い出の品など</p></div>
+                        </div>
+                    </div>
+                    <div class="interactive-section">
+                        <h4>🔍 リソース探しのコツ</h4>
+                        <p>リソースは意外なところから見つかります。相手の話をよく聞き、「それ、すごいリソースですね！」と認めることから始めましょう。</p>
+                    </div>
+                </div>
+
+                <!-- ウェルフォームドゴール -->
+                <div class="technique-content" id="goal">
+                    <h2 class="technique-title">🎯 ウェルフォームドゴール</h2>
+                    <div class="technique-description">
+                        <p>相談した人と相談に応じた人が共同でやっていけそうなゴールを設定します。観察課題や思考課題を通じて実現可能な目標を見つけます。</p>
+                    </div>
+                    <div class="technique-tips">
+                        <h4>📋 課題の種類</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card"><h4>観察課題</h4><p>例外やリソースを観察してもらう。観察眼もリソースの一つ。</p></div>
+                            <div class="tip-card"><h4>思考課題</h4><p>観察も困難な場合は「どんな来月が来たらいい？」など将来について考えてもらう。</p></div>
+                            <div class="tip-card"><h4>ブレインジム</h4><p>観察力・洞察力を高める身体技法を活用。</p></div>
+                        </div>
+                    </div>
+                    <div class="interactive-section">
+                        <h4>💡 ポイント</h4>
+                        <p>ゴールは何度変わってもOK。大切なのは相手と一緒に取り組める現実的な目標を設定することです。</p>
+                    </div>
+                </div>
+
+                <!-- スケーリング -->
+                <div class="technique-content" id="scaling">
+                    <h2 class="technique-title">📊 スケーリング</h2>
+                    <div class="technique-description">
+                        <p>10点満点で自分の現在地を知る「自己採点」です。主観的な評価により現状把握と自己評価を支援します。</p>
+                    </div>
+                    <div class="scale-visual">
+                        <div class="scale-point">1</div>
+                        <div class="scale-point">2</div>
+                        <div class="scale-point">3</div>
+                        <div class="scale-point">4</div>
+                        <div class="scale-point">5</div>
+                        <div class="scale-point">6</div>
+                        <div class="scale-point">7</div>
+                        <div class="scale-point">8</div>
+                        <div class="scale-point">9</div>
+                        <div class="scale-point">10</div>
+                    </div>
+                    <div class="technique-tips">
+                        <h4>🎯 スケーリングの注意点</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card"><h4>基準を明確に</h4><p>10点と1点の状態を具体的に設定する</p></div>
+                            <div class="tip-card"><h4>10点を良い状態に</h4><p>ポジティブな状態を最高点として設定</p></div>
+                            <div class="tip-card"><h4>点数の理由を聞く</h4><p>なぜその点数なのかを詳しく聞くことでリソースを発見</p></div>
+                        </div>
+                    </div>
+                    <div class="interactive-section">
+                        <h4>📈 スケーリングの効果</h4>
+                        <p>自分で点数をつけることで客観視でき、「失っている部分」より「持っている部分」に注目できるようになります。</p>
+                    </div>
+                </div>
+
+                <!-- スモールステップ -->
+                <div class="technique-content" id="smallstep">
+                    <h2 class="technique-title">👣 スモールステップ</h2>
+                    <div class="technique-description">
+                        <p>ごくわずかな前進、ごくわずかなよい変化を重視します。1点アップ（0.5点や0.1点でもOK）を目指し、小さな積み重ねで大きな変化を生み出します。</p>
+                    </div>
+                    <div class="technique-tips">
+                        <h4>🎯 スモールステップの原則</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card"><h4>現状維持も価値</h4><p>下がっていないということを大事にする</p></div>
+                            <div class="tip-card"><h4>本人の主観を尊重</h4><p>「もっとゲームしたい」なども立派な価値観</p></div>
+                            <div class="tip-card"><h4>塵も積もれば山となる</h4><p>小さな一歩を積み重ねることの重要性</p></div>
+                        </div>
+                    </div>
+                    <div class="interactive-section">
+                        <h4>⚠️ 大きな目標の危険性</h4>
+                        <p>一気に10点を目指すと無理がきます。不登校の子に「毎日学校に行こう」ではなく、まずは「保健室に行ってみる」など小さな目標から。</p>
+                    </div>
+                </div>
+
+                <!-- Useful であれ -->
+                <div class="technique-content" id="useful">
+                    <h2 class="technique-title">🔧 Helpful であるな Useful であれ</h2>
+                    <div class="technique-description">
+                        <p>Helpful（手伝ってくれる）は「今」を見る短期的支援、Useful（役に立つ）は「未来」を見て本来の力を引き出す支援です。発達段階に応じた使い分けが重要です。</p>
+                    </div>
+                    <div class="technique-tips">
+                        <h4>🎯 使い分けのポイント</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card"><h4>Helpful の特徴</h4><p>すぐに結果が出るが、依存性を生む可能性がある</p></div>
+                            <div class="tip-card"><h4>Useful の特徴</h4><p>自立と成長を促すが、すぐに結果が見えないことがある</p></div>
+                            <div class="tip-card"><h4>判断基準</h4><p>その子の発達段階を見て使い分ける</p></div>
+                        </div>
+                    </div>
+                    <div class="interactive-section">
+                        <h4>🎣 論語の教え</h4>
+                        <p>「魚を与えるか、魚の釣り方を教えるか」- 目の前の問題解決だけでなく、将来の自立につながる支援を心がけましょう。</p>
+                    </div>
+                </div>
+
+                <!-- ミラクル・クエスチョン -->
+                <div class="technique-content" id="miracle">
+                    <h2 class="technique-title">✨ ミラクル・クエスチョン</h2>
+                    <div class="technique-description">
+                        <p>問題にとらわれず、理想の未来を想像する力を引き出す質問です。「今夜寝ている間に問題が解決したら、明日どんな変化で気づきますか？」</p>
+                    </div>
+                    <div class="technique-tips">
+                        <h4>🎯 効果的な使い方</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card"><h4>困っている時</h4><p>問題解決のヒントを見つける</p></div>
+                            <div class="tip-card"><h4>不安な時</h4><p>希望的な未来像を描く</p></div>
+                            <div class="tip-card"><h4>やる気が下がった時</h4><p>モチベーションを回復する</p></div>
+                        </div>
+                    </div>
+                    <div class="interactive-section">
+                        <h4>🌟 育つ力</h4>
+                        <p>自己効力感（自分にはできると思える気持ち）、目標設定力、ポジティブ思考が育ちます。答えられなくても「想像するだけで大丈夫」と伝えましょう。</p>
+                    </div>
+                </div>
+
+                <!-- セルフモニタリング -->
+                <div class="technique-content" id="monitoring">
+                    <h2 class="technique-title">🔍 セルフモニタリング</h2>
+                    <div class="technique-description">
+                        <p>周囲の状況や他者の行動に基づいて、自身の行動や言葉をコントロールすることです。One Step Behind と More Step Beyond の意図的な使い分けが重要です。</p>
+                    </div>
+                    <div class="technique-tips">
+                        <h4>🎯 実践のポイント</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card"><h4>反応を想定する</h4><p>相手がどう反応するかを事前に考える</p></div>
+                            <div class="tip-card"><h4>意図的な選択</h4><p>今は「支える時」か「導く時」かを意識的に選ぶ</p></div>
+                            <div class="tip-card"><h4>柔軟な対応</h4><p>相手の反応に応じて姿勢を調整する</p></div>
+                        </div>
+                    </div>
+                    <div class="interactive-section">
+                        <h4>💡 援助職の特徴</h4>
+                        <p>指導的立場にある方は、「相談に乗る」と「指導する」の切り替えを頻繁に行う必要があり、自分自身をモニタリングする作業が特に重要です。</p>
+                    </div>
+                </div>
+                <button type="button" class="back-to-menu">↑ 技法一覧に戻る</button>
+            </div>
+        </div>
+
+        <!-- クイックリファレンス -->
+        <div class="quick-reference">
+            <div class="reference-card">
+                <h3>🎯 基本的な質問例</h3>
+                <ul class="reference-list">
+                    <li>最近、ちょっとマシだった日はいつですか？</li>
+                    <li>その時は何が違っていましたか？</li>
+                    <li>10点満点で今は何点くらいですか？</li>
+                    <li>1点上がるとしたら、何が変わりそうですか？</li>
+                    <li>魔法がかかって問題が解決したら、どんな変化で気づきますか？</li>
+                </ul>
+            </div>
+            <div class="reference-card">
+                <h3>⚠️ 注意すべきポイント</h3>
+                <ul class="reference-list">
+                    <li>相手の価値観を尊重する</li>
+                    <li>小さな変化を大切にする</li>
+                    <li>例外は必ずあると信じる</li>
+                    <li>Behind と Beyond を使い分ける</li>
+                    <li>相手のペースに合わせる</li>
+                </ul>
+            </div>
+            <div class="reference-card">
+                <h3>🌟 実践のステップ</h3>
+                <ul class="reference-list">
+                    <li>1. まずは One Step Behind で話を聞く</li>
+                    <li>2. 価値観の棚上げをして理解に努める</li>
+                    <li>3. 小さな例外やリソースを見つける</li>
+                    <li>4. スケーリングで現状を把握</li>
+                    <li>5. スモールステップで目標設定</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- モーダル -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title"></h2>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // 技法切り替え機能
+        document.querySelectorAll('.technique-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.technique-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.technique-content').forEach(content => content.classList.remove('active'));
+                document.getElementById(btn.dataset.technique).classList.add('active');
+                // スマホでは説明が一覧の下にあるため、説明の位置まで移動する
+                if (isPhone()) {
+                    document.querySelector('.content-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        function isPhone() {
+            return window.matchMedia('(max-width: 768px)').matches;
+        }
+
+        document.querySelector('.back-to-menu').addEventListener('click', () => {
+            document.querySelector('.sidebar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // スケール点数クリック機能
+        document.querySelectorAll('.scale-point').forEach(point => {
+            point.addEventListener('click', () => {
+                const score = point.textContent;
+                showModal('スケーリング', `${score}点を選択されました。\\n\\nこの点数を選んだ理由は何ですか？\\n・今の状況で${score}点と感じるのはなぜでしょう？\\n・1点上がるとしたら、何が変わりそうですか？\\n\\nあなたの主観的な評価が大切です。`);
+            });
+        });
+
+        // モーダル機能
+        function showModal(title, content) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = content.replace(/\\n/g, '<br>');
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        document.querySelector('.close').addEventListener('click', () => {
+            document.getElementById('modal').style.display = 'none';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === document.getElementById('modal')) {
+                document.getElementById('modal').style.display = 'none';
+            }
+        });
+
+        // ページ読み込み時の初期化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 使い方のヒントを表示
+            setTimeout(() => {
+                showModal('💡 使い方のヒント',
+                    (isPhone() ? '技法一覧のボタン' : '左側のメニュー') + 'から各技法を選択して学習できます。\\n\\n' +
+                    '• 基本的姿勢から順番に学ぶことをおすすめします\\n' +
+                    '• 各技法には実践例と注意点が含まれています\\n' +
+                    '• スケーリングの数字をクリックすると詳細が表示されます\\n\\n' +
+                    '今日から使える実用的なコミュニケーション技法を身につけましょう！'
+                );
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
