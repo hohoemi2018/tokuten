@@ -661,7 +661,7 @@
                 document.getElementById(btn.dataset.technique).classList.add('active');
                 // スマホでは説明が一覧の下にあるため、説明の位置まで移動する
                 if (isPhone()) {
-                    document.querySelector('.content-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.querySelector('.content-area').scrollIntoView({ block: 'start' });
                 }
             });
         });
@@ -671,7 +671,7 @@
         }
 
         document.querySelector('.back-to-menu').addEventListener('click', () => {
-            document.querySelector('.sidebar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelector('.sidebar').scrollIntoView({ block: 'start' });
         });
 
         // スケール点数クリック機能
