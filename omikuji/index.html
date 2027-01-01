@@ -126,6 +126,7 @@ button{cursor:pointer;min-height:44px}
 .tk .p{font-size:42px;font-weight:900;line-height:1.3}
 .acts{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .pc{width:100%;max-width:400px;background:var(--pale);border-radius:24px;padding:20px}.pc h3{font-size:20px;font-weight:900}#qr{width:min(100%,360px);margin:12px auto;background:#fff}#qr svg{display:block;width:100%;height:auto}
+.who{width:100%;max-width:400px;text-align:left}.who label{display:block;font-weight:900;font-size:17px}.who input{width:100%;min-height:50px;margin-top:4px;padding:8px 14px;border:2px solid #c98795;border-radius:14px;background:#fff;font-size:17px}.who input[aria-invalid]{border-color:var(--red)}#whoMsg{color:var(--red);font-weight:700}
 .acts a.sub{display:inline-block;text-decoration:none}
 #gifts .note{font-size:14px;margin-top:24px;white-space:pre-wrap}
 </style>
@@ -394,16 +395,23 @@ function giftView(){
 }
 const PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 function drawQR(t){
- const put=()=>{const el=$('qr');if(!el)return;const q=window.qrcode(0,'L');q.addData(t);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:16,scalable:true});el.firstElementChild.setAttribute('role','img');el.firstElementChild.setAttribute('aria-label','LINEで申し込むためのQRコード')};
+ drawQR.t=t;
+ const put=()=>{const el=$('qr'),t=drawQR.t;if(!el||!t)return;const q=window.qrcode(0,'L');q.addData(t);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:16,scalable:true});el.firstElementChild.setAttribute('role','img');el.firstElementChild.setAttribute('aria-label','LINEで申し込むためのQRコード')};
  if(window.qrcode)return put();
- const j=document.createElement('script');j.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';j.onload=put;j.onerror=()=>{const el=$('qr');if(el)el.textContent='QRコードを表示できませんでした。スマホでこのページを開くか、下の文をコピーしてLINEで送ってください。'};document.head.append(j);
+ if(drawQR.wait)return;drawQR.wait=true;
+ const j=document.createElement('script');j.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';j.onload=put;j.onerror=()=>{drawQR.wait=false;const el=$('qr');if(el)el.textContent='QRコードを表示できませんでした。スマホでこのページを開くか、下の文をコピーしてLINEで送ってください。'};document.head.append(j);
 }
 function ticket(){
- const g=cur.gift,pr=g.s?yen(g.s):'無料',msg=[S.keyword,'【新春おみくじ】'+F[cur.f],'お年玉：'+g.name,'特別価格：'+pr].filter(Boolean).join('\n');
- const id=S.line.trim()&&'@'+S.line.trim().replace(/^@/,''),href=id?'https://line.me/R/oaMessage/'+encodeURIComponent(id)+'/?'+encodeURIComponent(msg):'',u=/^https?:\/\//.test(g.url||'')?g.url:'';
- $('ticket').innerHTML=`<h2>お年玉が決まりました</h2><p class="mihon" ${S.sample?'':'hidden'}>商品と価格は見本です</p><div class="tk"><p class="f">${same()?'新春':F[cur.f]}のお年玉</p><p class="n">${esc(g.name)}</p><p class="p">${pr}</p></div><div class="acts">${closed()?'<p>お申し込みの受付は終了しました。</p>':`${!href?'':PHONE?`<a class="main" href="${esc(href)}" ${self!==top?'target="_blank"':''} rel="noopener">LINEで申し込む</a><p>LINEが開いたら、入っている文をそのまま送信してください。</p>`:`<div class="pc"><h3>スマホで読み取って申し込む</h3><div id="qr"></div><p>スマホのカメラで読み取るとLINEが開きます。入っている文をそのまま送信してください。</p></div><p>パソコン版のLINEをお使いの方は、下の文をコピーして、公式LINE（${esc(id)}）のトークに貼りつけて送ってください。</p>`}${u?`<a class="sub" href="${esc(u)}" target="_blank" rel="noopener">くわしい案内を見る</a>`:''}<button class="text" id="cp">申し込みの文をコピーする</button><button class="text" id="re">お年玉を選び直す</button>`}</div>`;
- const cp=$('cp'),re=$('re');if($('qr'))drawQR(href);
- if(cp)cp.onclick=async()=>{cp.textContent=await copyText(msg)?'コピーしました。LINEに貼りつけて送ってください':'コピーできませんでした。画面を写真に残してLINEで送ってください'};
+ const g=cur.gift,pr=g.s?yen(g.s):'無料',who=()=>($('who')?.value||'').trim().replace(/\s*(様|さま)$/,'').replace(/[\ud800-\udbff]$/,'');
+ const text=()=>[S.keyword,'【新春おみくじ】'+F[cur.f],'LINEのお名前：'+who()+' 様','お年玉：'+g.name,'特別価格：'+pr].filter(Boolean).join('\n');
+ const id=S.line.trim()&&'@'+S.line.trim().replace(/^@/,''),link=()=>'https://line.me/R/oaMessage/'+encodeURIComponent(id)+'/?'+encodeURIComponent(text()),u=/^https?:\/\//.test(g.url||'')?g.url:'';
+ $('ticket').innerHTML=`<h2>お年玉が決まりました</h2><p class="mihon" ${S.sample?'':'hidden'}>商品と価格は見本です</p><div class="tk"><p class="f">${same()?'新春':F[cur.f]}のお年玉</p><p class="n">${esc(g.name)}</p><p class="p">${pr}</p></div><div class="acts">${closed()?'<p>お申し込みの受付は終了しました。</p>':`<div class="who"><label for="who">LINEのお名前（必須）</label><input id="who" maxlength="40" autocomplete="nickname" placeholder="LINEで使っているお名前" aria-describedby="whoMsg"><p id="whoMsg" role="status"></p></div>${!id?'':PHONE?`<a class="main" id="apply" href="#" ${self!==top?'target="_blank"':''} rel="noopener">LINEで申し込む</a><p>LINEが開いたら、入っている文をそのまま送信してください。</p>`:`<div class="pc"><h3>スマホで読み取って申し込む</h3><div id="qr"></div><p>スマホのカメラで読み取るとLINEが開きます。入っている文をそのまま送信してください。</p></div><p>パソコン版のLINEをお使いの方は、下の文をコピーして、公式LINE（${esc(id)}）のトークに貼りつけて送ってください。</p>`}${u?`<a class="sub" href="${esc(u)}" target="_blank" rel="noopener">くわしい案内を見る</a>`:''}<button class="text" id="cp">申し込みの文をコピーする</button><button class="text" id="re">お年玉を選び直す</button>`}</div>`;
+ const cp=$('cp'),re=$('re'),w=$('who'),ap=$('apply'),qr=$('qr');
+ const need=()=>{if(who())return false;$('whoMsg').textContent='LINEのお名前を入れてください';w.setAttribute('aria-invalid','true');w.focus();return true};
+ const fill=()=>{const ok=!!who();if(ok){$('whoMsg').textContent='';w.removeAttribute('aria-invalid')}if(ap)ap.href=ok?link():'#';if(qr){if(ok)drawQR(link());else{drawQR.t='';qr.textContent='お名前を入れると、ここにQRコードが出ます'}}};
+ if(w){w.value=trial?'':load('omikuji-name')||'';w.oninput=()=>{if(!trial)store('omikuji-name',who());fill()};fill()}
+ if(ap)ap.onclick=e=>{if(need())e.preventDefault()};
+ if(cp)cp.onclick=async()=>{if(need())return;cp.textContent=await copyText(text())?'コピーしました。LINEに貼りつけて送ってください':'コピーできませんでした。画面を写真に残してLINEで送ってください'};
  if(re)re.onclick=()=>{cur.gift=null;keep();giftView();$('choose').scrollIntoView()};
 }
 const canAgain=()=>trial||S.limit==='free'||(S.limit==='daily'&&cur&&cur.date!==today())||(cur&&cur.camp!==S.camp);
