@@ -1,32 +1,107 @@
-<!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8">
-<title>新春おみくじ</title>
-<meta name="claude:search" content="新春おみくじアプリ。ひつじのおみくじ箱を振ると大吉・中吉・小吉・吉のどれかが出て、今年を笑顔で過ごすためのことばのカードと、割引で受け取れる講座やアプリのお年玉を選べる。商品・価格・出る割合・ことばを変える設定画面つき。桃色と紅色のかわいいお正月デザイン。">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027年 新春おみくじ｜発達支援ほほえみ</title>
 <meta name="robots" content="noindex">
-<meta property="og:title" content="新春おみくじ">
-<meta property="og:description" content="ひつじのおみくじ箱を振って、今年のことばとお年玉を受け取ってください。">
+<meta name="theme-color" content="#ffefe8">
+<meta name="description" content="ひつじのおみくじ箱から、今年の運勢、あなたへのメッセージ、笑顔への小さな一歩、待ち受けにできるお守り画像をお届けします。">
+<meta property="og:title" content="2027年 新春おみくじ｜発達支援ほほえみ">
+<meta property="og:description" content="ひつじのおみくじ箱を振って、あなたへの言葉と、春の花をまとったお守りを受け取ってくださいね。">
+<meta property="og:image" content="https://hohoemi2018.github.io/tokuten/omikuji/art/draw.webp">
+<link rel="icon" type="image/webp" href="art/draw.webp">
+<link rel="preload" as="image" href="art/draw.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{color-scheme:light;--pink:#f8bcc7;--pale:#fde6ea;--red:#c42b43;--gold:#f2b62f;--ink:#4b1d2c;--fude:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+:root{color-scheme:light;--red:#b52b3b;--pink:#f7bdc5;--pale:#ffebe7;--gold:#ddab48;--ink:#50322b;--accent:var(--red);--tint:#fce0dd;--paper:#fffdf6;--fude:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;--maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic Medium","Noto Sans CJK JP",sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html:has(#kanri:not([hidden])){scroll-padding-bottom:190px}
-body{margin:0;background:var(--pink);color:var(--ink);font:500 16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans CJK JP",sans-serif;overflow-x:clip;color-scheme:light}
+html:has(#kanri:not([hidden])){scroll-padding-bottom:195px}
+body{margin:0;color:var(--ink);font:500 16px/1.7 var(--maru);background:var(--tint);-webkit-text-size-adjust:100%}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{text-wrap:balance;line-height:1.3}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.main{display:block;width:100%;max-width:340px;margin:0 auto;padding:14px 20px;border:0;border-radius:99px;background:var(--red);color:#fff;font-size:19px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 5px 0 #8f1a2e}
-.main:active{transform:translateY(4px);box-shadow:0 1px 0 #8f1a2e}
-.main:disabled{opacity:.55;cursor:default}
-.sub{border:2px solid var(--red);border-radius:99px;background:#fff;color:var(--red);font-weight:700;padding:8px 20px}
-.text{border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:8px 12px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-
+button,summary{cursor:pointer;min-height:44px;touch-action:manipulation}
+button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #763934;outline-offset:4px}
+.main,.sub,.text{display:inline-flex;align-items:center;justify-content:center;gap:.55em;text-align:center;font-weight:700;text-decoration:none}
+.main{width:100%;max-width:300px;padding:14px 16px;min-height:56px;font-size:18px;font-weight:900;line-height:1.45;border:none;border-radius:99px;background:var(--accent);color:white;box-shadow:inset 0 -3px 0 #48130e28,0 5px 14px #7d40191f;letter-spacing:.05em}
+.main svg{width:1.2em;height:1.2em}
+.main:active{transform:translateY(2px);box-shadow:none}
+.main:disabled{opacity:.65;cursor:wait}
+.sub{border:1px solid var(--accent);border-radius:99px;background:white;color:var(--accent);padding:8px 18px}
+.text{border:none;padding:6px 9px;text-decoration:underline;text-underline-offset:4px;color:var(--accent);background:none}
+#play{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;position:relative;text-align:center;padding:max(18px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(132deg,#fffbef7d,transparent 46%,#fff5e693)}
+#play:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(ellipse 32px 26px at bottom,transparent 25%,#fffc 26% 29%,transparent 30% 48%,#fffc 49% 52%,transparent 53% 70%,#fffc 71% 74%,transparent 75% 95%,#fffc 96% 99%,transparent 100%);background-size:64px 30px;opacity:.39;mask-image:linear-gradient(160deg,#000,transparent 35% 70%,#000);pointer-events:none}
+#draw{width:min(100%,456px)}
+.paper{position:relative;background:var(--paper);border-radius:8px;box-shadow:0 10px 32px #83513617,0 1px 4px #8e602214;isolation:isolate}
+.paper:before{content:"";position:absolute;inset:9px;border:1px solid #d5ac6285;border-radius:3px;z-index:-2}
+.spray{position:absolute;z-index:-1;mix-blend-mode:multiply;pointer-events:none;height:auto;width:34%}
+.top{left:2px;top:1px;transform:scaleY(-1)}
+.bottom{bottom:2px;right:2px;transform:scaleX(-1)}
+.welcome{padding:clamp(44px,7svh,70px) 24px clamp(45px,7svh,68px)}
+.eyebrow,.label{display:flex;gap:.55em;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--accent);letter-spacing:.09em}
+.eyebrow:before,.eyebrow:after{content:"";width:2em;height:1px;background:#c39544}
+.eyebrow:before{background:linear-gradient(to left,#b78330,transparent)}
+.eyebrow:after{background:linear-gradient(to right,#b78330,transparent)}
+.year{font:600 22px/1.3 Georgia,serif;letter-spacing:.19em;color:#99652d}
+#title{font:400 clamp(36px,10.6vw,54px)/1.35 var(--fude);margin-top:6px;letter-spacing:.045em;color:var(--accent)}
+.hero{position:relative;width:min(86%,305px,36svh);margin:clamp(14px,2.4svh,24px) auto;line-height:0;isolation:auto;cursor:pointer}
+#shaker{display:block;width:100%;height:auto;aspect-ratio:418/433;mix-blend-mode:multiply;position:relative;z-index:1;transform-origin:50% 84%}
+.stick{position:absolute;inset:17% auto auto 50%;padding:.18em .16em;color:var(--red);background:var(--paper);border:2px solid var(--gold);font:400 34px/1.5 var(--fude);opacity:0}
+.go #shaker{animation:shake 1.6s ease-in-out}
+.go .stick{animation:pop .83s .98s ease-out both}
+@keyframes shake{0%,100%{transform:none}14%,47%{transform:rotate(-9deg) translateY(-5%)}30%,63%{transform:rotate(10deg)}78%{transform:translateY(-7%)}}
+@keyframes pop{0%{opacity:0;transform:translate(15%,30%) rotate(6deg)}55%,100%{opacity:1;transform:translate(135%,-89%) rotate(20deg)}}
+#wish,.verse,#step{white-space:pre-line;line-break:strict;word-break:auto-phrase;text-wrap:balance;overflow-wrap:anywhere}
+#wish{max-width:19em;margin:0 auto 22px;font-size:clamp(15px,4.2vw,18px);font-weight:700;line-height:1.78}
+#go{width:min(95%,286px)}
+.small{font-size:13px;color:#7f5e51;margin-top:12px}
+footer{padding-top:15px;font-size:14px;letter-spacing:.06em}
+#result{width:min(100%,452px);outline:none;animation:appear .5s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}}
+.slip{padding:34px clamp(24px,6vw,34px) 33px}
+.slip .spray{width:30%}
+.slip .bottom{width:22%}
+#fortune{font:400 clamp(62px,17vw,86px)/1.22 var(--fude);letter-spacing:.09em;color:var(--accent);padding-left:.09em;margin:2px auto}
+#lamb{display:block;width:min(65%,205px,25svh);height:auto;aspect-ratio:1;object-fit:contain;margin:8px auto 16px;mix-blend-mode:multiply}
+.label{font-size:15px;font-weight:900;gap:6px;letter-spacing:.04em}
+.label svg{height:1.06em;width:1.06em}
+.verse{margin:.35em auto 0;max-width:19em;font-size:clamp(17px,4.8vw,20px);font-weight:700;line-height:1.75}
+.step{margin-top:19px;padding:15px 11px 14px;border-top:1px solid #ceac654a;border-bottom:1px solid #ceac654a;background:linear-gradient(to right,transparent,#fff5,transparent),linear-gradient(135deg,var(--tint),#fff9ee);border-radius:3px 18px 3px 18px}
+#step{font-size:clamp(15px,4.2vw,17px);line-height:1.7;margin:.4em auto 0;max-width:18em;font-weight:700}
+.charm{margin:30px auto 5px;max-width:400px}
+.charm h2{font:400 clamp(23px,6.5vw,28px)/1.45 var(--fude);letter-spacing:.04em;gap:9px}
+.charm h2:before,.charm h2:after{width:1.25em}
+.intro{font-size:15px;margin-top:3px;font-weight:700}
+.wall{display:grid;place-items:center;width:min(55%,218px);aspect-ratio:6/13;margin:19px auto 23px;border-radius:12px;background:var(--paper);box-shadow:0 7px 23px #5b330d1c,0 0 0 4px #fff}
+.wall img{width:100%;border-radius:inherit;display:block}
+#pending{font-size:14px;padding:16px}
+#saveNote,#saveHelp{font-size:14px;line-height:1.75;margin:12px auto 0;max-width:23em;text-wrap:pretty}
+#saveHelp summary{font-weight:700;text-decoration:underline;text-underline-offset:4px;line-height:44px}
+#saveHelp p{text-align:left;margin:7px auto}
+#saveHelp a,#saveHelp button{display:flex;margin:auto}
+#zoom{background:transparent;padding:0;border:none;max-width:100vw;max-height:100dvh;overflow:visible;text-align:center}
+#zoom::backdrop{background:#2d211eeb}
+#large{display:block;width:auto;max-width:100vw;max-height:88vh;max-height:calc(100dvh - 70px);margin:auto;object-fit:contain}
+#wallpaper,#large{-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+#closeZoom{margin:8px auto 0}
+@media(min-width:850px){
+ #result{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center;width:min(100%,880px)}
+ .charm{margin:0;width:100%}
+ .wall{width:min(50%,22vh);min-width:168px}
+ #lamb{width:min(68%,242px,30vh)}
+}
+@media(max-height:720px){.welcome{padding-block:36px}.hero{width:min(74%,30svh);margin:12px auto}#wish{margin-bottom:14px}#title{font-size:clamp(34px,10vw,44px)}}
+@media(max-width:350px){.welcome,.slip{padding-inline:20px}.main{font-size:16px}.label{font-size:14px}.slip .spray{width:26%}.year{font-size:18px}.intro{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="ume" fill="currentColor"><circle cy="-8" r="7.5"/><circle cx="7.6" cy="-2.5" r="7.5"/><circle cx="4.7" cy="6.5" r="7.5"/><circle cx="-4.7" cy="6.5" r="7.5"/><circle cx="-7.6" cy="-2.5" r="7.5"/><circle r="4.6" fill="#e8af39"/><circle r="2" fill="#fffce2"/></g>
+</defs></svg>
 <div id="trial" hidden><style>
 #trial{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px}
 #trial .sub{border-color:#fff}
@@ -36,109 +111,57 @@ button{cursor:pointer;min-height:44px}
 #found{background:var(--gold);display:flex;gap:10px 16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px 16px;font-weight:700;text-align:center}
 </style><span id="foundText"></span><button class="sub" id="fresh">最初から試す</button><button class="sub" id="openDraft">設定を開く</button></div>
 
+
 <main id="play">
-<section id="draw"><style>
-#draw{text-align:center;padding:28px 16px 40px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(var(--pink) 0 78%,#fff 78%)}
-#draw h1{font:400 clamp(44px,13vw,64px)/1.1 var(--fude)}
-#wish{max-width:19em;margin:12px auto 0;font-size:18px;font-weight:700;line-height:1.6;word-break:auto-phrase;text-wrap:balance}
-#draw .lead{margin-top:8px;font-size:15px}
-#draw svg{display:block;width:min(100%,430px,50svh);margin:4px auto 10px;overflow:visible}
-#box,#head{transform-box:view-box}
-#box{transform-origin:200px 322px}#head{transform-origin:200px 220px;animation:nod 4s ease-in-out infinite}
-@keyframes nod{50%{transform:rotate(2.5deg)}}
-.go #box{animation:shake 2.1s ease-in-out forwards}
-.go #head{animation:hop .35s ease-in-out 5}
-.go #stick{animation:out .45s 1.75s ease-out forwards}
-@keyframes shake{0%{transform:none}14%{transform:rotate(-22deg) translateY(-8px)}28%{transform:rotate(22deg)}42%{transform:rotate(-22deg) translateY(-8px)}56%{transform:rotate(22deg)}80%,100%{transform:rotate(180deg)}}
-@keyframes hop{50%{transform:translateY(-7px)}}
-@keyframes out{to{transform:translateY(-62px)}}
-#draw .small{margin-top:16px;font-size:14px}
-</style>
-<h1>新春おみくじ</h1>
-<p id="wish"></p>
-<p class="lead">ひつじのおみくじ箱を振ってみましょう</p>
-<svg viewBox="0 0 400 440" role="img" aria-label="初日の出の前で、みかんを頭にのせたひつじが赤いおみくじ箱を抱えている絵">
-<defs><g id="ume"><circle cy="-9" r="8"/><circle cx="8.6" cy="-2.8" r="8"/><circle cx="5.3" cy="7.3" r="8"/><circle cx="-5.3" cy="7.3" r="8"/><circle cx="-8.6" cy="-2.8" r="8"/><circle r="5" fill="#f2b62f"/></g></defs>
-<circle cx="200" cy="185" r="158" fill="#e2485c"/><circle cx="200" cy="185" r="136" fill="#ec6173"/>
-<g fill="#fff"><use href="#ume" transform="translate(44 92) scale(1.5)"/><use href="#ume" transform="translate(362 64) scale(1.2)"/><use href="#ume" transform="translate(20 214)"/><use href="#ume" transform="translate(382 196) scale(1.4)"/></g>
-<g fill="#c42b43"><use href="#ume" transform="translate(84 44)"/><use href="#ume" transform="translate(334 112) scale(.9)"/></g>
-<g fill="#fff"><ellipse cx="200" cy="432" rx="230" ry="46"/></g>
-<g fill="#5b2a38"><rect x="130" y="385" width="30" height="36" rx="14"/><rect x="240" y="385" width="30" height="36" rx="14"/></g>
-<g fill="#fff" stroke="#f3d3d9" stroke-width="3"><circle cx="118" cy="300" r="40"/><circle cx="282" cy="300" r="40"/><circle cx="126" cy="350" r="42"/><circle cx="274" cy="350" r="42"/><circle cx="170" cy="368" r="40"/><circle cx="230" cy="368" r="40"/><circle cx="150" cy="268" r="40"/><circle cx="250" cy="268" r="40"/></g>
-<ellipse cx="200" cy="316" rx="96" ry="76" fill="#fff"/>
-<g id="head">
-<g fill="#f0c3a6"><ellipse cx="116" cy="190" rx="33" ry="16" transform="rotate(-20 116 190)"/><ellipse cx="284" cy="190" rx="33" ry="16" transform="rotate(20 284 190)"/></g>
-<g fill="#fff" stroke="#f3d3d9" stroke-width="3"><circle cx="142" cy="160" r="28"/><circle cx="258" cy="160" r="28"/><circle cx="166" cy="134" r="29"/><circle cx="234" cy="134" r="29"/><circle cx="200" cy="124" r="31"/></g>
-<ellipse cx="200" cy="198" rx="64" ry="58" fill="#fbdcc6"/>
-<g fill="#fff"><circle cx="163" cy="148" r="20"/><circle cx="188" cy="142" r="22"/><circle cx="214" cy="142" r="22"/><circle cx="238" cy="148" r="20"/></g>
-<g fill="none" stroke="#4b1d2c" stroke-width="5" stroke-linecap="round"><path d="M162 196q10-12 20 0M218 196q10-12 20 0"/><path d="M188 222q6 8 12 0q6 8 12 0" stroke-width="4"/></g>
-<ellipse cx="200" cy="215" rx="7" ry="5" fill="#4b1d2c"/>
-<g fill="#f59aa8"><circle cx="156" cy="215" r="11"/><circle cx="244" cy="215" r="11"/></g>
-<ellipse cx="200" cy="82" rx="27" ry="23" fill="#f59324"/><path d="M200 62q4-18 24-15q-5 15-24 15z" fill="#4f8a3c"/><circle cx="200" cy="63" r="3.500" fill="#4f8a3c"/>
-</g>
-<g id="box"><g id="stick"><rect x="193" y="266" width="14" height="90" rx="4" fill="#f7dfae"/><rect x="193" y="266" width="14" height="16" rx="4" fill="#c42b43"/></g>
-<path d="M158 272l20-10h44l20 10v98l-20 10h-44l-20-10z" fill="#c42b43"/><path d="M178 276h44v104h-44z" fill="#dc3d54"/><path d="M158 272l20-10h44l20 10-20 8h-44z" fill="#8f1a2e"/><ellipse cx="200" cy="271" rx="10" ry="3.500" fill="#4b1d2c"/>
-<path d="M158 284l20 6h44l20-6v9l-20 6h-44l-20-6zM158 352l20 6h44l20-6v9l-20 6h-44l-20-6z" fill="#f2b62f"/>
-<use href="#ume" fill="#fff" transform="translate(200 328) scale(1.150)"/></g>
-<g fill="#5b2a38"><ellipse cx="150" cy="330" rx="18" ry="14"/><ellipse cx="250" cy="330" rx="18" ry="14"/></g>
-</svg>
-<button class="main" id="go">おみくじを引く</button>
-<p class="small" id="limitNote"></p>
+<section id="draw" aria-labelledby="title">
+ <div class="paper welcome">
+  <img class="spray top" src="art/ume.webp" alt=""><img class="spray bottom" src="art/ume.webp" alt="">
+  <div class="eyebrow year">2027</div>
+  <h1 id="title">新春おみくじ</h1>
+  <div class="hero">
+   <img id="shaker" src="art/draw.webp" alt="みかんを頭にのせ、赤いおみくじ箱を持つひつじ" draggable="false">
+   <span class="stick" aria-hidden="true">福</span>
+  </div>
+  <p id="wish">2027年があなたにとって、幸福な1年になりますように祈念しております。</p>
+  <button class="main" id="go" disabled><svg viewBox="-17 -17 34 34" aria-hidden="true"><use href="#ume"/></svg><span id="goText" aria-live="polite">おみくじを引く</span></button>
+  <p id="limitNote" class="small"></p>
+ </div>
 </section>
-
-<section id="result" hidden tabindex="-1"><style>
-#result{padding:28px 16px 48px;outline:0}
-.slip{position:relative;max-width:440px;margin:0 auto;background:#fff;padding:0 0 26px;box-shadow:0 10px 0 #ee9fae;animation:open .7s ease-out}
-@keyframes open{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -12px 0)}}
-.slip .top{background:var(--f);height:56px;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font:400 22px/1 var(--fude)}
-.slip svg{width:22px;height:22px;overflow:visible}
-.tate{display:flex;flex-direction:row-reverse;justify-content:center;gap:clamp(14px,6vw,34px);padding:28px 16px 22px}
-.tate h2{writing-mode:vertical-rl;font:400 clamp(84px,25vw,112px)/1 var(--fude);color:var(--f);letter-spacing:.06em}
-.tate p{writing-mode:vertical-rl;font:400 20px/1.9 var(--fude);height:15.500em;word-break:auto-phrase}.tate p span{display:inline-block;max-height:100%}
-.step{margin:0 22px;padding:16px 18px;background:var(--pale);border-radius:4px 22px 4px 22px}
-.step h3{font-size:16px;font-weight:900;color:var(--red)}
-.shot{text-align:center;font-size:14px;margin-top:22px}
-</style><div id="slip"></div><p class="shot">スクリーンショットで、今年のお守りにどうぞ</p></section>
-
-<section id="gifts" hidden><style>
-#gifts{background:#fff;padding:44px 16px 52px}
-#gifts>*{max-width:560px;margin-inline:auto}
-#gifts h2{font-size:28px;font-weight:900;text-align:center}
-.intro{text-align:center;margin-top:6px}
-.mihon{background:var(--gold);padding:8px 14px;text-align:center;font-weight:700;margin-top:16px}
-#list{border:0;padding:0;margin-top:22px;margin-bottom:26px}
-#list legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.gift{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;padding:18px 14px;border-bottom:2px dashed var(--pink);cursor:pointer}
-.gift:has(:checked){background:var(--pale);border-radius:20px;border-bottom-color:transparent}
-.gift input{width:24px;height:24px;margin:4px 0 0;accent-color:var(--red)}
-.cat{display:inline-block;font-size:14px;font-weight:700;color:var(--red)}
-.nm{display:block;font-size:19px;font-weight:900;line-height:1.4}
-.ds{display:block;font-size:15px}
-.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:4px}
-.pr s{font-size:15px}.pr b{font-size:27px;font-weight:900;color:var(--red);line-height:1.2}
-.later{display:block;font-size:15px;font-weight:700}
-.pr i{font-style:normal;font-weight:700;background:var(--gold);padding:0 9px;border-radius:99px;font-size:14px}
-#ticket{outline:0}
-#ask{margin-top:34px;padding:22px 20px;background:var(--pale);border-radius:24px;text-align:center}#ask p{font-weight:700;word-break:auto-phrase;text-wrap:balance}#ask a{display:inline-block;text-decoration:none;margin-top:12px}
-.tk{background:var(--red);color:#fff;text-align:center;padding:30px 22px;margin-top:22px;margin-bottom:24px;-webkit-mask:radial-gradient(circle 14px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 14px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
-.tk .f{font:400 34px/1.2 var(--fude)}
-.tk .n{font-size:21px;font-weight:900;margin-top:8px;line-height:1.4}
-.tk .p{font-size:42px;font-weight:900;line-height:1.3}
-.acts{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.pc{width:100%;max-width:400px;background:var(--pale);border-radius:24px;padding:20px}.pc h3{font-size:20px;font-weight:900}#qr{width:min(100%,360px);margin:12px auto;background:#fff}#qr svg{display:block;width:100%;height:auto}
-.who{width:100%;max-width:400px;text-align:left}.who label{display:block;font-weight:900;font-size:17px}.who input{width:100%;min-height:50px;margin-top:4px;padding:8px 14px;border:2px solid #c98795;border-radius:14px;background:#fff;font-size:17px}.who input[aria-invalid]{border-color:var(--red)}#whoMsg{color:var(--red);font-weight:700}
-.acts a.sub{display:inline-block;text-decoration:none}
-#gifts .note{font-size:14px;margin-top:24px;white-space:pre-wrap}
-</style>
-<div id="choose"><h2>お年玉をひとつ選べます</h2><p class="intro" id="giftLead"></p><p class="mihon" data-sample hidden>商品と価格は見本です</p>
-<fieldset id="list"></fieldset><button class="main" id="take" disabled>このお年玉にする</button></div>
-<div id="ticket" tabindex="-1" hidden></div>
-<div id="ask"><p id="askText"></p><a class="sub" id="askLink" target="_blank" rel="noopener">LINEで質問する</a></div>
-<p class="note" id="note"></p></section>
-<footer><style>footer{text-align:center;padding:26px 16px 34px;font-size:14px}footer button{font-size:14px}</style>
-<button class="text" id="again" hidden>もう一度引く</button><p id="brand"></p></footer>
+<section id="result" hidden tabindex="-1" aria-label="新春おみくじの結果">
+ <div class="paper slip">
+  <img class="spray top" id="flowers" alt=""><img class="spray bottom" id="flowers2" alt="">
+  <h1 class="eyebrow">今年の運勢</h1>
+  <p id="fortune"></p>
+  <img id="lamb" alt="">
+  <h2 class="label"><svg viewBox="-17 -17 34 34" aria-hidden="true"><use href="#ume"/></svg>あなたへのメッセージ</h2>
+  <p id="message" class="verse"></p>
+  <div class="step">
+   <h2 class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-5C5 16 2 13 2 7c6 0 10 3 10 9C12 7 15 3 22 3c0 6-3 11-10 11" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>笑顔への小さな一歩</h2>
+   <p id="step"></p>
+  </div>
+ </div>
+ <section class="charm" aria-labelledby="charmTitle">
+  <h2 id="charmTitle" class="eyebrow">今年のお守り画像</h2>
+  <p class="intro">スマホの待ち受けにどうぞ</p>
+  <div class="wall">
+   <img id="wallpaper" hidden alt="今年のお守り画像">
+   <div id="pending" role="status">お守りを描いています…</div>
+  </div>
+  <button class="main" id="saveImage" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>お守り画像を保存</button>
+  <button class="sub" id="retry" hidden>お守りをもう一度読み込む</button>
+  <p id="saveNote" role="status"></p>
+  <details id="saveHelp" hidden><summary>画像を保存できないとき</summary>
+   <p>上のお守り画像を長押しして、画像を保存する項目を選んでください。</p>
+   <p>LINEで保存できない場合は、下の「画像を大きく表示」を押して、画像を長押しするか、スクリーンショットをお試しください。</p>
+   <button id="expand" class="text">画像を大きく表示</button>
+   <a id="direct" download="hohoemi-2027.png" class="text">PNGファイルをダウンロード</a>
+  </details>
+ </section>
+</section>
+<footer><button id="again" class="text" hidden>もう一度引く</button><p id="brand"></p></footer>
 </main>
-
+<dialog id="zoom" aria-label="お守りの拡大表示"><img id="large" alt="長押しして保存できるお守り画像"><button id="closeZoom" class="sub">閉じる</button></dialog>
+<noscript>おみくじを引くには、ブラウザでJavaScriptを有効にしてください。</noscript>
 <main id="kanri" hidden><style>
 #kanri{background:#fff;min-height:100vh;padding:28px 16px 210px}
 #kanri>*{max-width:820px;margin-inline:auto}
@@ -149,18 +172,14 @@ button{cursor:pointer;min-height:44px}
 #kanri label{display:block;font-weight:700;font-size:14px}
 #kanri input:not([type=checkbox]),#kanri select,#kanri textarea{width:100%;min-height:44px;padding:8px 11px;border:2px solid #dfa3af;border-radius:10px;background:#fff;font-size:16px;font-weight:500}
 #kanri textarea{line-height:1.7;min-height:210px}
-.ck{display:flex!important;align-items:center;gap:10px;min-height:44px}.ck input{width:24px;height:24px;accent-color:var(--red);flex:none}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:600px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}}
 #bar{display:flex;height:48px;margin-top:16px;border-radius:12px;overflow:hidden}
 #bar span{display:grid;place-content:center;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
 #pct{margin-top:8px;font-weight:700}
-.prod{background:var(--pale);border-radius:18px;padding:16px;margin-top:16px;display:grid;gap:12px}
-.prod.off{opacity:.6}
-.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.row .ck{margin-right:auto}
-.row .sub,.bulk .sub{font-size:14px;padding:6px 14px}
-.warn{color:var(--red);font-weight:700;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.row .sub{font-size:14px;padding:6px 14px}
 .bulk{margin-top:14px;display:grid;gap:12px}
 #save{position:fixed;inset:auto 0 0;max-width:none!important;background:var(--ink);color:#fff;padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:10px 14px;flex-wrap:wrap;z-index:4}
 #save .main{width:auto;margin:0;font-size:16px;padding:10px 22px;box-shadow:none}
@@ -168,154 +187,37 @@ button{cursor:pointer;min-height:44px}
 #kanri ol{padding-left:1.4em;margin:8px 0}
 </style>
 <h1>おみくじの設定</h1>
-<p>変えた内容は、この端末に自動で下書き保存されます。お客様のページに反映するには、下の「設定ファイルを保存」でできる settings.js を、index.html と同じ場所にアップロードします。</p>
+<p>変えた内容は、この端末に自動で下書き保存されます。公開ページに反映するには、下の「設定ファイルを保存」でできる settings.js を、index.html と同じ場所にアップロードします。</p>
 <section><h2>出る割合</h2><p class="h">合計が100でなくても、自動で割合に直します。0にすると出なくなります。</p><div class="g4" id="weights"></div><div id="bar" aria-hidden="true"></div><p id="pct" aria-live="polite"></p></section>
-<section><h2>商品と価格</h2><p class="h">おみくじごとの特別価格を空欄にすると、そのおみくじでは商品が出ません。0円も入れられます。</p>
-<div class="bulk"><p class="h"><b>割引率（％）</b>を入れてボタンを押すと、通常価格から特別価格を計算します。</p><div class="g4" id="rates"></div><div><button class="sub" id="calcAll">全商品の特別価格を計算する</button></div></div>
-<div id="prods"></div><p style="margin-top:18px"><button class="sub" id="add">商品を追加する</button></p>
-<label class="ck"><input type="checkbox" id="s-sample">「商品と価格は見本です」と表示する（公開前に外してください）</label></section>
-<section><h2>ことばのカード</h2><p class="h">1行が1枚のカードです。「ことば｜小さな一歩」の形で書きます。｜から後ろは省略できます。</p><div class="g2" id="cards"></div></section>
-<section><h2>引ける回数と申し込み</h2><div class="g2">
+<section><h2>ことばのカード</h2><p class="h">1行が1枚のカードです。「ことば｜小さな一歩」の形で書きます。8通りの絵が上から順番に割り当てられます。9行目からは同じ順番で繰り返します。</p><div class="g2" id="cards"></div></section>
+<section><h2>引ける回数とご挨拶</h2><div class="g2">
 <label>引ける回数<select id="s-limit"><option value="once">1人1回</option><option value="daily">1日1回</option><option value="free">何度でも</option></select></label>
-<label>お年玉の申し込み期限（空欄なら表示なし）<input type="date" id="s-deadline"></label>
-<label>申し込み先の公式LINE ID<input id="s-line" placeholder="@から始まるID"></label>
-<label>LINEに送る文の1行目（自動返信のキーワードなど）<input id="s-keyword"></label>
 <label>画面の一番下に出す名前<input id="s-brand"></label>
-<label>注意書き<input id="s-note"></label>
 <label>トップページのメッセージ<input id="s-wish"></label>
-<label>お問い合わせの案内<input id="s-ask"></label></div>
+</div>
 <p class="h" style="margin-top:12px">回数の制限は端末ごとの記録です。新しい企画として、すでに引いた人にもう一度引いてもらうときは、次のボタンを押してから保存します。</p><p style="margin-top:8px"><button class="sub" id="newCamp">全員がもう一度引けるようにする</button></p></section>
 <section id="old" hidden><h2>前の下書きにもどす</h2><p class="h">設定画面を開いたときの内容を、この端末に10回分まで残しています。</p><div id="oldList" class="bulk"></div></section>
-<section id="out" hidden tabindex="-1"><h2>設定ファイル</h2><p id="outMsg"></p><ol><li>保存した settings.js を、GitHubの index.html と同じフォルダにアップロードします。</li><li>数分後に公開ページを開き直し、商品と価格を確かめます。</li></ol><label>settings.js の中身（保存できなかったときはコピーして使えます）<textarea id="outText" readonly></textarea></label><button class="sub" id="outCopy" style="margin-top:10px">中身をコピーする</button></section>
+<section id="out" hidden tabindex="-1"><h2>設定ファイル</h2><p id="outMsg"></p><ol><li>保存した settings.js を、GitHubの index.html と同じフォルダにアップロードします。</li><li>数分後に公開ページを開き直し、メッセージとお守りの表示を確かめます。</li></ol><label>settings.js の中身（保存できなかったときはコピーして使えます）<textarea id="outText" readonly></textarea></label><button class="sub" id="outCopy" style="margin-top:10px">中身をコピーする</button></section>
 <div id="save"><span id="stat"></span><span id="toast" role="status"></span><button class="sub" id="undo" hidden>元にもどす</button><button class="sub" id="try">この設定で試す</button><button class="main" id="dl">設定ファイルを保存</button></div>
 </main>
 
+
 <script>
 {
-const F=['大吉','中吉','小吉','吉'],COL=['#c42b43','#c2571a','#a8457e','#6d4a9c'],$=i=>document.getElementById(i);
+'use strict';
+const F=['大吉','中吉','小吉','吉'],COL=['#b42e3e','#a34b10','#69509e','#28735a'],$=i=>document.getElementById(i);
 const DEF={
- "v": 2,
- "savedAt": 1798783690257,
+ "v": 3,
+ "savedAt": 1798806363848,
  "camp": "2027-abe-30",
- "sample": false,
  "limit": "once",
- "deadline": "2027-01-07",
- "line": "@hohoemi",
- "keyword": "お年玉",
  "brand": "発達支援ほほえみ",
- "note": "おみくじとお年玉は、おひとりさま1回限りです。2回以上お申し込みいただいた場合は、最初の1回を有効とさせていただきます。",
  "wish": "2027年があなたにとって、幸福な1年になりますように祈念しております。",
- "ask": "講座やAIアプリの内容など詳しくお聞きになりたい方はLINEからメッセージを下さい。",
  "weights": [
   50,
   25,
   15,
   10
- ],
- "rates": [
-  30,
-  30,
-  30,
-  30
- ],
- "products": [
-  {
-   "id": "p1",
-   "on": true,
-   "cat": "脳バランス",
-   "name": "特別支援が必要な子どものための発達支援ブレインジム170講座+グルコン6回",
-   "desc": "体の動きから、子どもの育ちを応援する講座です。",
-   "price": 198000,
-   "sp": [
-    138600,
-    138600,
-    138600,
-    138600
-   ],
-   "url": "",
-   "plain": false
-  },
-  {
-   "id": "p1798775403055",
-   "on": true,
-   "cat": "脳バランス",
-   "name": "理論と事例が学べるブレインジム104講座+コンサル3回+新春の開運グッズ",
-   "desc": "歴史、なぜ？がわかる、バリエーション、世界の事例、1つずつ体験できる講座です。",
-   "price": 198000,
-   "sp": [
-    138600,
-    138600,
-    138600,
-    138600
-   ],
-   "url": "",
-   "plain": false
-  },
-  {
-   "id": "p1798775862679",
-   "on": true,
-   "cat": "脳バランス",
-   "name": "最高のパフォーマンスで自分の脳を使える脳バランスOBO講座+基本のブレインジム101講座+グルコン6回",
-   "desc": "得意なことをしている時の脳を苦手な時にコピーする右脳と左脳を最高のパフォーマンスに脳バランス調整法を学びます。",
-   "price": 330000,
-   "sp": [
-    231000,
-    231000,
-    231000,
-    231000
-   ],
-   "url": "",
-   "plain": false
-  },
-  {
-   "id": "p-com12",
-   "on": true,
-   "cat": "コミュニケーション脳",
-   "name": "コミュニケーション脳講座 レベル1+レベル2+発達支援AI+グルコン6回",
-   "desc": "相手に合う伝え方、声のかけ方を学ぶ講座です。",
-   "price": 330000,
-   "sp": [
-    231000,
-    231000,
-    231000,
-    231000
-   ],
-   "url": "",
-   "plain": false
-  },
-  {
-   "id": "p3",
-   "on": true,
-   "cat": "AIアプリ",
-   "name": "お仕事お助けAIアプリ",
-   "desc": "あなたの時間ができるあなた専用のアプリを作ります。",
-   "price": 330000,
-   "sp": [
-    231000,
-    231000,
-    231000,
-    231000
-   ],
-   "url": "",
-   "plain": true,
-   "later": "1月8日からは330,000円"
-  },
-  {
-   "id": "p-ai1y",
-   "on": true,
-   "cat": "AIパソコン教室",
-   "name": "AI時代の新しい働き方講座+AIパソコン講座+ブレインジム101講座＋個別コンサル30分×12回＋グループコンサル90分×12回 1年間",
-   "desc": "パソコンが苦手な方も、脳力アップしながら基本からゆっくり学べます。AIパソコン講座は月に4回、1年で合計48回学べます。その他個別コンサル、グループコンサル付のスペシャル講座です。さらに、「あなたを輝かせる個人セッション（60分）」や『運の引き寄せ方』講座など、全部で16個の特典付きです。",
-   "price": 600000,
-   "sp": [
-    420000,
-    420000,
-    420000,
-    420000
-   ],
-   "url": "",
-   "plain": false
-  }
  ],
  "cards": [
   [
@@ -358,123 +260,249 @@ const DEF={
    "肩の力を抜いたところから、いい流れが始まります。｜肩をすとんと下ろして、ひと休み",
    "今日のあなたで、もう十分すてき。安心して進める年です。｜「これでよし」と声に出してみる"
   ]
- ]
+ ],
+ "products": []
 };
-
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},store=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),copy=o=>JSON.parse(JSON.stringify(o));
-const num=v=>v===''||v==null||!isFinite(v)?null:Math.max(0,Math.round(+v)),yen=n=>n.toLocaleString('ja-JP')+'円';
 const today=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const copyText=async(t,el)=>{try{await navigator.clipboard.writeText(t);return true}catch{}
  const a=el||Object.assign(document.createElement('textarea'),{value:t});if(!el)document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}if(!el)a.remove();return ok};
+
 let HOT=null,DOC=null,drawing=false,LIVE=copy(DEF),S=LIVE,A,trial=false,cur=null,undoState=null;
 
 /* ---------- おみくじ ---------- */
 const probs=w=>{const a=w.map(x=>Math.max(0,+x||0)),t=a.reduce((p,c)=>p+c,0);return t?a.map(x=>x/t):a.map(()=>1/a.length)};
 const pick=w=>{const p=probs(w);let r=Math.random();for(let i=0;i<p.length;i++){if(r<p[i])return i;r-=p[i]}return p.findLastIndex(x=>x>0)};
-const closed=()=>S.deadline&&today()>S.deadline;
-const keep=()=>{if(!trial)store('omikuji-result',cur)};
-const same=()=>S.products.filter(p=>p.on).every(p=>p.sp.every(x=>num(x)===num(p.sp[0])));
-const giftsFor=f=>S.products.filter(p=>p.on&&p.name&&num(p.price)!==null&&num(p.sp[f])!==null);
-function slip(){
- const c=COL[cur.f];
- $('slip').innerHTML=`<article class="slip" style="--f:${c}"><div class="top"><svg viewBox="-18 -18 36 36" fill="#fff" aria-hidden="true"><use href="#ume"/></svg>今年のことば<svg viewBox="-18 -18 36 36" fill="#fff" aria-hidden="true"><use href="#ume"/></svg></div><div class="tate"><h2>${F[cur.f]}</h2><p>${(cur.word.match(/[^、。]+[、。」]*|[、。]+/g)||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</p></div>${cur.step?`<div class="step"><h3>笑顔への小さな一歩</h3><p>${esc(cur.step)}</p></div>`:''}</article>`;
-}
-function giftView(){
- const g=giftsFor(cur.f),sec=$('gifts');sec.hidden=!g.length&&!cur.gift;
- $('note').textContent=[S.deadline?'お申し込み期限：'+S.deadline.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日'):'',S.note].filter(Boolean).join('\n');
- const lid=S.line.trim().replace(/^@/,'');$('ask').hidden=!S.ask;$('askText').textContent=S.ask;$('askLink').hidden=!lid;$('askLink').href='https://line.me/R/ti/p/'+encodeURIComponent('@'+lid);
- $('choose').hidden=!!cur.gift;$('ticket').hidden=!cur.gift;
- if(closed()&&!cur.gift){$('giftLead').textContent='お年玉の受付は終了しました。たくさんのご参加、ありがとうございました。';$('list').innerHTML='';$('take').hidden=true;return}
- $('take').hidden=false;$('take').disabled=true;
- $('giftLead').textContent=same()?'新春特別価格です。どの運勢でも同じ価格です':F[cur.f]+'を引いたあなたへの特別価格です';
- document.querySelectorAll('[data-sample]').forEach(e=>e.hidden=!S.sample);
- $('list').innerHTML='<legend>お年玉</legend>'+g.map(p=>{const n=num(p.price),s=num(p.sp[cur.f]),off=!p.plain&&n>0&&s<n?Math.round((1-s/n)*100):0;
-  return `<label class="gift"><input type="radio" name="gift" value="${esc(p.id)}"><span>${p.cat?`<span class="cat">${esc(p.cat)}</span>`:''}<span class="nm">${esc(p.name)}</span>${p.desc?`<span class="ds">${esc(p.desc)}</span>`:''}<span class="pr">${off?`<s>通常 ${yen(n)}</s>`:''}<b>${s?yen(s):'無料'}</b>${off&&s?`<i>${off}%引き</i>`:''}</span>${p.later?`<span class="later">${esc(p.later)}</span>`:''}</span></label>`}).join('');
- if(cur.gift)ticket();
-}
-const PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
-function drawQR(t){
- drawQR.t=t;
- const put=()=>{const el=$('qr'),t=drawQR.t;if(!el||!t)return;const q=window.qrcode(0,'L');q.addData(t);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:16,scalable:true});el.firstElementChild.setAttribute('role','img');el.firstElementChild.setAttribute('aria-label','LINEで申し込むためのQRコード')};
- if(window.qrcode)return put();
- if(drawQR.wait)return;drawQR.wait=true;
- const j=document.createElement('script');j.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';j.onload=put;j.onerror=()=>{drawQR.wait=false;const el=$('qr');if(el)el.textContent='QRコードを表示できませんでした。スマホでこのページを開くか、下の文をコピーしてLINEで送ってください。'};document.head.append(j);
-}
-function ticket(){
- const g=cur.gift,pr=g.s?yen(g.s):'無料',who=()=>($('who')?.value||'').trim().replace(/\s*(様|さま)$/,'').replace(/[\ud800-\udbff]$/,'');
- const text=()=>[S.keyword,'【新春おみくじ】'+F[cur.f],'LINEのお名前：'+who()+' 様','お年玉：'+g.name,'特別価格：'+pr].filter(Boolean).join('\n');
- const id=S.line.trim()&&'@'+S.line.trim().replace(/^@/,''),link=()=>'https://line.me/R/oaMessage/'+encodeURIComponent(id)+'/?'+encodeURIComponent(text()),u=/^https?:\/\//.test(g.url||'')?g.url:'';
- $('ticket').innerHTML=`<h2>お年玉が決まりました</h2><p class="mihon" ${S.sample?'':'hidden'}>商品と価格は見本です</p><div class="tk"><p class="f">${same()?'新春':F[cur.f]}のお年玉</p><p class="n">${esc(g.name)}</p><p class="p">${pr}</p></div><div class="acts">${closed()?'<p>お申し込みの受付は終了しました。</p>':`<div class="who"><label for="who">LINEのお名前（必須）</label><input id="who" maxlength="40" autocomplete="nickname" placeholder="LINEで使っているお名前" aria-describedby="whoMsg"><p id="whoMsg" role="status"></p></div>${!id?'':PHONE?`<a class="main" id="apply" href="#" ${self!==top?'target="_blank"':''} rel="noopener">LINEで申し込む</a><p>LINEが開いたら、入っている文をそのまま送信してください。</p>`:`<div class="pc"><h3>スマホで読み取って申し込む</h3><div id="qr"></div><p>スマホのカメラで読み取るとLINEが開きます。入っている文をそのまま送信してください。</p></div><p>パソコン版のLINEをお使いの方は、下の文をコピーして、公式LINE（${esc(id)}）のトークに貼りつけて送ってください。</p>`}${u?`<a class="sub" href="${esc(u)}" target="_blank" rel="noopener">くわしい案内を見る</a>`:''}<button class="text" id="cp">申し込みの文をコピーする</button><button class="text" id="re">お年玉を選び直す</button>`}</div>`;
- const cp=$('cp'),re=$('re'),w=$('who'),ap=$('apply'),qr=$('qr');
- const need=()=>{if(who())return false;$('whoMsg').textContent='LINEのお名前を入れてください';w.setAttribute('aria-invalid','true');w.focus();return true};
- const fill=()=>{const ok=!!who();if(ok){$('whoMsg').textContent='';w.removeAttribute('aria-invalid')}if(ap)ap.href=ok?link():'#';if(qr){if(ok)drawQR(link());else{drawQR.t='';qr.textContent='お名前を入れると、ここにQRコードが出ます'}}};
- if(w){w.value=trial?'':load('omikuji-name')||'';w.oninput=()=>{if(!trial)store('omikuji-name',who());fill()};fill()}
- if(ap)ap.onclick=e=>{if(need())e.preventDefault()};
- if(cp)cp.onclick=async()=>{if(need())return;cp.textContent=await copyText(text())?'コピーしました。LINEに貼りつけて送ってください':'コピーできませんでした。画面を写真に残してLINEで送ってください'};
- if(re)re.onclick=()=>{cur.gift=null;keep();giftView();$('choose').scrollIntoView()};
-}
 const canAgain=()=>trial||S.limit==='free'||(S.limit==='daily'&&cur&&cur.date!==today())||(cur&&cur.camp!==S.camp);
+
+// 花は運勢ごとに、ひつじの絵はことばごとに変わります。
+const sprays=['ume','mimosa','violet','clover'];
+const tints=['#fbe1dc','#ffebc5','#ebe5f8','#dcefe1'];
+const art=['bouquet','sprout','bird','notebook','scarf','tea','balloon','moon'];
+const poses=['花束を抱える','小さな芽に水をあげる','青い鳥とあいさつする','ノートに書き込む','ちょうを追いかける','お茶でひと休みする','風船を持つ','三日月で眠る'];
+const order=[[0,1,2,3,4,5,6,7],[0,4,2,6,3,5,7,1],[7,3,4,0,2,1,6,5],[5,7,3,6,2,4,1,0]];
+const cuts=[[[12],[7]],[[12],[10]],[[12,20],[10]],[[12,19],[9]],[[12],[10]],[[10,22],[12]],[[8,17],[8]],[[10,17],[5]],[[11,19],[12]],[[10,18],[9]],[[13],[11]],[[12,19],[7]],[[10],[7]],[[11],[10]],[[10,21],[9]],[[10,15],[9]],[[14],[7]],[[8],[]],[[9,17],[7]],[[9,19],[10]],[[10,17],[8]],[[11],[13]],[[8,17],[10]],[[10,17],[10]],[[8,17],[11]],[[11],[6]],[[6,16],[11]],[[11,18],[5]],[[13],[9]],[[8,14],[11]],[[13],[11]],[[8,16],[8]]];
+const lines=new Map();
+DEF.cards.flat().forEach((pair,i)=>pair.split('｜').forEach((v,j)=>{
+ const points=[0,...cuts[i][j],v.length];
+ lines.set(v,points.slice(1).map((b,k)=>v.slice(points[k],b)).join('\n'));
+}));
+function phrased(text){return lines.get(text)||text}
+function pose(f,i){return order[f][i%8]}
+function src(name){return 'art/'+name+'.webp'}
+function makeCard(f,i,pair){
+ const [msg,step]=pair.split(/[｜|]/);
+ return {camp:S.camp,date:today(),f,word:msg.trim()||'今年もあなたに、笑顔がたくさん届きますように。',step:step?.trim()||'今日の自分に、花丸をひとつ',art:pose(f,i)};
+}
+function restoreResult(){
+ const saved=load('omikuji-result');
+ if(!saved||!Number.isInteger(saved.f)||!F[saved.f]||saved.camp!==S.camp||
+    typeof saved.word!=='string'||(S.limit==='daily'&&saved.date!==today()))return null;
+ // 前の版で引いた人にも、引き直さずに同じことばのお守りを渡します。
+ const f=saved.f,idx=S.cards[f].findIndex(x=>x.split(/[｜|]/)[0].trim()===saved.word);
+ const clean=makeCard(f,Math.max(idx,0),saved.word+'｜'+(saved.step||''));
+ clean.date=saved.date;
+ if(Number.isInteger(saved.art)&&art[saved.art])clean.art=saved.art;
+ store('omikuji-result',clean);return clean;
+}
+let run=0,wallFile=null,wallURL=null;
+function invalidate(){
+ run++;wallFile=null;
+ if(wallURL)URL.revokeObjectURL(wallURL);wallURL=null;
+ for(const id of ['wallpaper','large'])$(id).removeAttribute('src');
+ $('direct').removeAttribute('href');$('saveImage').disabled=true;
+ $('pending').textContent='お守りを描いています…';$('pending').hidden=false;
+ $('retry').hidden=true;$('saveImage').hidden=false;$('wallpaper').hidden=true;
+ $('saveNote').textContent='';$('saveHelp').hidden=true;$('saveHelp').open=false;
+}
 function showPlay(){
- $('brand').textContent=S.brand;$('wish').textContent=S.wish;$('limitNote').textContent={once:'おみくじは、おひとり1回です',daily:'おみくじは、1日1回引けます',free:''}[S.limit]||'';
- const has=!!cur;$('draw').hidden=has;$('result').hidden=!has;$('gifts').hidden=true;$('draw').classList.remove('go');$('go').disabled=false;$('go').textContent='おみくじを引く';
- if(has){slip();giftView()}$('again').hidden=!(has&&canAgain());
+ invalidate();const f=cur?.f??0;
+ document.documentElement.style.setProperty('--accent',COL[f]);
+ document.documentElement.style.setProperty('--tint',tints[f]);
+ document.querySelector('meta[name="theme-color"]').content=tints[f];
+ $('brand').textContent=S.brand;$('wish').textContent=S.wish===DEF.wish?'2027年があなたにとって、\n幸福な1年になりますように\n祈念しております。':S.wish;
+ $('limitNote').textContent={once:'おみくじは、おひとり1回です',daily:'おみくじは、1日1回引けます',free:''}[S.limit]||'';
+ $('draw').hidden=!!cur;$('result').hidden=!cur;$('draw').classList.remove('go');
+ $('go').disabled=false;$('goText').textContent='おみくじを引く';
+ $('again').hidden=!(cur&&canAgain());
+ if(!cur)return;
+ $('fortune').textContent=F[f];$('message').textContent=phrased(cur.word);$('step').textContent=phrased(cur.step);
+ $('lamb').alt=poses[cur.art]+'ひつじ';$('lamb').src=src(art[cur.art]);
+ $('flowers').src=$('flowers2').src=src(sprays[f]);
+ prepare(cur,run);
 }
 $('go').onclick=()=>{
- drawing=true;
- $('go').disabled=true;$('go').textContent='ひつじが振っています';$('draw').classList.add('go');
- const f=pick(S.weights),list=S.cards[f].filter(x=>x.trim()),[word,step='']=(list[Math.floor(Math.random()*list.length)]||'今年もあなたに、笑顔がたくさん届きますように。').split(/[｜|]/);
- const res={camp:S.camp,date:today(),f,word:word.trim(),step:step.trim(),gift:null},asTrial=trial;
+ if(drawing||cur)return;drawing=true;
+ $('go').disabled=true;$('goText').textContent='ひつじが振っています';$('draw').classList.add('go');
+ const f=pick(S.weights),list=S.cards[f].filter(x=>x.trim());
+ if(!list.length)list.push(...DEF.cards[f]);
+ const i=Math.floor(Math.random()*list.length),res=makeCard(f,i,list[i]),asTrial=trial;
  if(!trial)store('omikuji-result',res);
- setTimeout(()=>{drawing=false;if(trial!==asTrial||$('play').hidden)return;cur=res;showPlay();scrollTo(0,0);$('result').focus({preventScroll:true})},matchMedia('(prefers-reduced-motion:reduce)').matches?300:2500);
+ [art[res.art],sprays[res.f]].forEach(name=>{new Image().src=src(name)});
+ setTimeout(()=>{
+  drawing=false;if(trial!==asTrial||$('play').hidden)return;
+  cur=res;showPlay();scrollTo(0,0);$('result').focus({preventScroll:true});
+ },matchMedia('(prefers-reduced-motion:reduce)').matches?180:1830);
 };
-$('list').onchange=()=>$('take').disabled=false;
-$('take').onclick=()=>{const v=document.querySelector('[name=gift]:checked'),p=v&&S.products.find(x=>x.id===v.value);if(!p)return;cur.gift={id:p.id,name:p.name,s:num(p.sp[cur.f]),url:p.url};keep();giftView();$('gifts').scrollIntoView();$('ticket').focus({preventScroll:true})};
-$('again').onclick=()=>{cur=null;keep();showPlay();scrollTo(0,0)};
+$('shaker').onclick=()=>$('go').click();
+$('again').onclick=()=>{cur=null;if(!trial)store('omikuji-result',null);showPlay();scrollTo(0,0);$('go').focus({preventScroll:true})};
+$('retry').onclick=()=>{invalidate();$('lamb').src=src(art[cur.art]);$('flowers').src=$('flowers2').src=src(sprays[cur.f]);prepare(cur,run)};
+$('expand').onclick=()=>{if(wallURL){$('large').src=wallURL;if($('zoom').showModal)$('zoom').showModal();else $('zoom').setAttribute('open','')}};
+$('closeZoom').onclick=()=>{if($('zoom').close)$('zoom').close();else $('zoom').removeAttribute('open')};
+const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function canSend(file){try{return !!(apple&&file&&navigator.share&&navigator.canShare?.({files:[file]}))}catch{return false}}
+function manual(){
+ $('saveHelp').open=true;$('saveNote').textContent='お守り画像を長押しして、保存してください。';
+ $('wallpaper').scrollIntoView({block:'center'});
+}
+$('saveImage').onclick=async()=>{
+ if(!wallURL)return;
+ if(canSend(wallFile)){
+  try{await navigator.share({files:[wallFile]});return}
+  catch(e){if(e.name==='AbortError')return;manual();return}
+ }
+ if(apple||!('download' in $('direct'))){manual();return}
+ try{$('direct').click();$('saveNote').textContent='保存先の「ダウンロード」をご確認ください。'}
+ catch{manual()}
+};
+
+// 待ち受けは 9:19.5。上部の時計と下部の操作ボタンを避けて、中央にことばを入れます。
+const W=1200,H=2600;
+const brush='"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif';
+const maru='"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic Medium","Noto Sans CJK JP",sans-serif';
+function wallpaper(card,lamb,spray){
+ const {f,word,step}=card,c=document.createElement('canvas');c.width=W;c.height=H;
+ const g=c.getContext('2d',{alpha:false}),center=W/2,ink='#51362a',gold='#c08d38',accent=COL[f];
+ g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+ const gradient=g.createLinearGradient(0,0,0,H);
+ gradient.addColorStop(0,tints[f]);gradient.addColorStop(.32,'#fffdf6');
+ gradient.addColorStop(.6,'#fffef9');gradient.addColorStop(.77,'#fffcf2');gradient.addColorStop(1,tints[f]);
+ g.fillStyle=gradient;g.fillRect(0,0,W,H);
+ function spot(x,y,r,alpha){
+  g.save();g.globalAlpha=alpha;g.fillStyle=gold;
+  g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();g.restore();
+ }
+ function glint(x,y,r){
+  g.save();g.fillStyle='#e7b950';g.translate(x,y);g.scale(.72,1);g.beginPath();
+  g.moveTo(0,-r);g.quadraticCurveTo(1,-1,r,0);g.quadraticCurveTo(1,1,0,r);
+  g.quadraticCurveTo(-1,1,-r,0);g.quadraticCurveTo(-1,-1,0,-r);g.fill();g.restore();
+ }
+ function print(t,x,y,size,font,color,weight=400){
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;g.font=weight+' '+size+'px '+font;g.fillText(t,x,y);
+ }
+ function caption(t,y,size){
+  const half=size*t.length/2;
+  for(const d of [-1,1]){
+   g.strokeStyle='#d3a859';g.lineWidth=2;g.beginPath();
+   g.moveTo(center+d*(half+33),y);g.lineTo(center+d*(half+112),y);g.stroke();glint(center+d*(half+133),y,13);
+  }print(t,center,y,size,maru,accent,700);
+ }
+ function verse(t,cy,size,maxW,boxH,font,weight){
+  let rows=[],leading;
+  // 既存のことばは文節で改行します。設定画面から追加した文は幅に合わせます。
+  for(;size>=16;size--){
+   g.font=weight+' '+size+'px '+font;rows=[];
+   for(const line of phrased(t).split('\n')){
+    let s='';
+    for(const ch of line){
+     if(s&&g.measureText(s+ch).width>maxW){
+      if(/[、。！？」』）]/.test(ch)||/[「『（]$/.test(s)){const tail=s.slice(-1);rows.push(s.slice(0,-1));s=tail}
+      else{rows.push(s);s=''}
+     }
+     s+=ch;
+    }
+    if(s)rows.push(s);
+   }
+   leading=1.51*size;if(rows.length*leading<=boxH)break;
+  }
+  rows.forEach((row,i)=>print(row,center,cy+(i-(rows.length-1)/2)*leading,size,font,ink,weight));
+ }
+ // 花の間を広く空け、画面の端が切れても文字が残るように配置します。
+ g.save();g.globalCompositeOperation='multiply';
+ function corner(x,y,w,dx,dy,alpha){
+  g.save();g.translate(x,y);g.scale(dx,dy);g.globalAlpha=alpha;
+  g.drawImage(spray,0,0,w,w*spray.naturalHeight/spray.naturalWidth);g.restore();
+ }
+ corner(-20,660,675,1,-1,.96);
+ corner(W+42,424,470,-1,-1,.90);
+ corner(-30,H-522,555,1,1,.93);
+ corner(W+33,H-679,710,-1,1,.97);
+ const w=594,ratio=Math.min(w/lamb.naturalWidth,564/lamb.naturalHeight);
+ const lw=lamb.naturalWidth*ratio,lh=lamb.naturalHeight*ratio;
+ g.drawImage(lamb,(W-lw)/2,1210-lh/2,lw,lh);
+ g.restore();
+ // 金の細い縁と光
+ g.save();g.lineWidth=2.8;g.globalAlpha=.5;g.strokeStyle=gold;g.strokeRect(40,41,W-80,H-82);g.restore();
+ [[207,695,19],[321,822,14],[904,757,24],[208,1122,28],[268,1050,10],[936,1372,12],[997,1286,27],[1024,977,14],[147,1509,13],[940,2042,19],[291,2080,14],[795,2290,16]].forEach(p=>glint(...p));
+ for(let i=0;i<53;i++){
+  const x=75+(i*71+card.art*19)%162,y=450+(i*239+card.art*43)%1740;
+  if(y>1520&&y<2010&&x>101)continue;
+  spot(i%2?x:W-x,y,2+i%5,.26+.09*(i%5));
+ }
+ caption('2027  笑顔のお守り',647,42);
+ print(F[f].split('').join(' '),center,818,174,brush,accent);
+ verse(word,1670,61,936,302,maru,700);
+ caption('笑顔への小さな一歩',1875,43);
+ verse(step,2002,47,912,170,maru,500);
+ return c;
+}
+function loaded(img){
+ if(img.complete)return img.naturalWidth?Promise.resolve(img):Promise.reject(new Error('image'));
+ return new Promise((ok,no)=>{img.addEventListener('load',()=>ok(img),{once:true});img.addEventListener('error',no,{once:true})});
+}
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function prepare(card,key){
+ try{
+  const fonts=async()=>{
+   if(!document.fonts)return;
+   const text=card.word+card.step+F[card.f]+'2027 笑顔のお守り笑顔への小さな一歩';
+   await Promise.all([document.fonts.load('400 174px '+brush,F[card.f]),document.fonts.load('700 61px '+maru,text),document.fonts.load('500 47px '+maru,text)]).catch(()=>{});
+  };
+  const [sheep,plant]=await Promise.race([Promise.all([loaded($('lamb')),loaded($('flowers')),Promise.race([fonts(),delay(1800)])]),delay(15500).then(()=>{throw new Error('timeout')})]);
+  if(key!==run)return;
+  const canvas=wallpaper(card,sheep,plant);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  canvas.width=canvas.height=1;
+  if(key!==run)return;if(!blob)throw new Error('png');
+  const fileName='ほほえみ_2027年_'+F[card.f]+'_お守り.png';
+  wallURL=URL.createObjectURL(blob);
+  try{wallFile=new File([blob],fileName,{type:blob.type})}catch{wallFile=null}
+  $('wallpaper').alt='2027年 '+F[card.f]+'のお守り。'+poses[card.art]+'ひつじと、あなたへのメッセージ';
+  $('wallpaper').src=wallURL;$('direct').href=wallURL;$('direct').download=fileName;
+  $('wallpaper').hidden=false;$('pending').hidden=true;$('saveImage').disabled=false;$('saveHelp').hidden=false;
+  $('saveNote').textContent=canSend(wallFile)?'共有メニューから「画像を保存」を選んでください。':apple?'画像を長押しして写真に保存できます。':'縦長のPNG画像です（1,200 × 2,600ピクセル）。';
+ }catch{
+  if(key!==run)return;
+  $('pending').textContent='画像を読み込めませんでした。通信をご確認ください。';
+  $('retry').hidden=false;$('saveImage').hidden=true;
+ }
+}
 
 /* ---------- 設定 ---------- */
 const say=(t,u)=>{$('toast').textContent=t;undoState=u||null;$('undo').hidden=!u};
-const mark=()=>{A.savedAt=Date.now();HOT=copy(A);push();$('stat').textContent=store('omikuji-draft',A)?'下書き保存 '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):'下書きを保存できません。閉じる前に「設定ファイルを保存」を押してください'};
+const mark=()=>{A.savedAt=Date.now();HOT=copy(A);push();$('stat').textContent=store('omikuji-draft-2027-v3',A)?'下書き保存 '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):'下書きを保存できません。閉じる前に「設定ファイルを保存」を押してください'};
 const push=()=>{clearTimeout(push.t);push.t=setTimeout(async()=>{if(!DOC||push.busy)return;const d=draft();if(!d||!d.savedAt||d.savedAt<=push.sent)return;push.busy=true;let ok=false;try{await DOC.set({savedAt:d.savedAt,json:JSON.stringify({...copy(DEF),...d})});push.sent=d.savedAt;ok=true}catch{}push.busy=false;if(ok)push()},700)};push.sent=0;
-const good=d=>d&&Array.isArray(d.products)&&Array.isArray(d.cards);
-const upgrade=d=>d.v?d:{...d,v:2,limit:'once',note:!d.note||d.note==='お年玉は、おひとりさまひとつです。'?DEF.note:d.note};
-const draft=()=>[HOT,load('omikuji-draft')].filter(good).map(upgrade).sort((a,b)=>b.savedAt-a.savedAt)[0];
+const good=d=>d&&d.v===3&&Array.isArray(d.weights)&&d.weights.length===4&&Array.isArray(d.cards)&&d.cards.length===4&&d.cards.every(g=>Array.isArray(g)&&g.every(x=>typeof x==='string'));
+const upgrade=d=>Object.fromEntries(Object.keys(DEF).map(k=>[k,k==='products'?[]:d[k]??DEF[k]]));
+const draft=()=>[HOT,load('omikuji-draft-2027-v3')].filter(good).map(upgrade).sort((a,b)=>b.savedAt-a.savedAt)[0];
 const when=t=>new Date(t).toLocaleString('ja-JP',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
 function backups(){
- const l=(load('omikuji-backup')||[]).filter(good);if(A.savedAt&&!l.some(x=>x.savedAt===A.savedAt)){l.unshift(copy(A));l.length=Math.min(l.length,10);store('omikuji-backup',l)}
- $('old').hidden=!l.length;$('oldList').innerHTML=l.map((x,i)=>`<div class="row"><span>${when(x.savedAt)}、商品${x.products.length}件</span><button class="sub" data-b="${i}">この内容にもどす</button></div>`).join('');
+ const l=(load('omikuji-backup-2027-v3')||[]).filter(good);if(A.savedAt&&!l.some(x=>x.savedAt===A.savedAt)){l.unshift(copy(A));l.length=Math.min(l.length,10);store('omikuji-backup-2027-v3',l)}
+ $('old').hidden=!l.length;$('oldList').innerHTML=l.map((x,i)=>`<div class="row"><span>${when(x.savedAt)}、カード${x.cards.flat().length}枚</span><button class="sub" data-b="${i}">この内容にもどす</button></div>`).join('');
  $('oldList').onclick=e=>{const b=e.target.dataset.b;if(b===undefined)return;const old=copy(A);A={...copy(DEF),...upgrade(copy(l[+b]))};mark();adminView();say('前の下書きにもどしました',old)};
 }
 function ratio(){const ok=A.weights.some(x=>+x>0),p=probs(A.weights);$('bar').innerHTML=ok?p.map((x,i)=>x?`<span style="width:${x*100}%;background:${COL[i]}">${x>=.12?F[i]:''}</span>`:'').join(''):'';
  $('pct').textContent=ok?p.map((x,i)=>F[i]+' '+(Math.round(x*1000)/10)+'%').join('　'):'すべて0です。どれか1つは1以上にしてください'}
-const warnText=p=>num(p.price)===null?'通常価格が空欄なので、この商品は表示されません':p.sp.some(x=>num(x)!==null&&num(x)>num(p.price))?'通常価格より高い特別価格があります':'';
-function prodView(){$('prods').innerHTML=A.products.map((p,i)=>`<div class="prod ${p.on?'':'off'}" data-i="${i}"><div class="row"><label class="ck"><input type="checkbox" id="p${i}-on" data-k="on" ${p.on?'checked':''}>お年玉に出す</label><button class="sub" data-a="up" ${i?'':'disabled'}>上へ</button><button class="sub" data-a="calc">割引率で計算</button><button class="sub" data-a="del">削除</button></div>
-<div class="g2"><label>商品名<input id="p${i}-name" data-k="name" value="${esc(p.name)}"></label><label>種類<input id="p${i}-cat" data-k="cat" value="${esc(p.cat)}"></label><label>説明<input id="p${i}-desc" data-k="desc" value="${esc(p.desc)}"></label><label>案内ページのURL（なくても可）<input id="p${i}-url" type="url" data-k="url" value="${esc(p.url)}"></label></div>
-<label>通常価格（円）<input id="p${i}-price" type="number" min="0" inputmode="numeric" data-k="price" value="${esc(p.price)}"></label><label class="ck"><input type="checkbox" id="p${i}-plain" data-k="plain" ${p.plain?'checked':''}>お客様に通常価格と割引率を見せない（特別価格だけ出す）</label><label>期間が終わったあとの価格の案内（必ずその価格で売る場合だけ）<input id="p${i}-later" data-k="later" value="${esc(p.later)}"></label>
-<div class="g4">${F.map((f,j)=>`<label>${f}の特別価格<input id="p${i}-s${j}" type="number" min="0" inputmode="numeric" data-s="${j}" value="${esc(p.sp[j])}"></label>`).join('')}</div><p class="warn">${warnText(p)}</p></div>`).join('')}
-const SIMPLE=['limit','deadline','line','keyword','brand','note','wish','ask'];
+const SIMPLE=['limit','brand','wish'];
 function adminView(){
  $('weights').innerHTML=F.map((f,i)=>`<label>${f}<input id="w${i}" type="number" min="0" inputmode="decimal" value="${esc(A.weights[i])}"></label>`).join('');
- $('rates').innerHTML=F.map((f,i)=>`<label>${f}の割引率<input id="r${i}" type="number" min="0" max="100" inputmode="numeric" value="${esc(A.rates[i])}"></label>`).join('');
  $('cards').innerHTML=F.map((f,i)=>`<label>${f}のカード<textarea id="c${i}">${esc(A.cards[i].join('\n'))}</textarea></label>`).join('');
- SIMPLE.forEach(k=>$('s-'+k).value=A[k]);$('s-sample').checked=A.sample;prodView();ratio();
+ SIMPLE.forEach(k=>$('s-'+k).value=A[k]);ratio();
 }
 $('weights').oninput=e=>{A.weights[+e.target.id.slice(1)]=Math.max(0,+e.target.value||0);ratio();mark()};
-$('rates').oninput=e=>{A.rates[+e.target.id.slice(1)]=Math.min(100,Math.max(0,+e.target.value||0));mark()};
 $('cards').oninput=e=>{A.cards[+e.target.id.slice(1)]=e.target.value.split('\n').filter(x=>x.trim());mark()};
 SIMPLE.forEach(k=>$('s-'+k).oninput=e=>{A[k]=e.target.value;mark()});
-$('s-sample').onchange=e=>{A.sample=e.target.checked;mark()};
-const calc=p=>{const n=num(p.price);if(n!==null)p.sp=A.rates.map(r=>Math.round(n*(100-r)/100))};
-$('prods').oninput=e=>{const d=e.target.closest('.prod'),p=A.products[+d.dataset.i],{k,s}=e.target.dataset;
- if(s!==undefined)p.sp[+s]=num(e.target.value);else if(k==='on'){p.on=e.target.checked;d.classList.toggle('off',!p.on)}else if(k==='plain')p.plain=e.target.checked;else p[k]=k==='price'?num(e.target.value):e.target.value;
- d.querySelector('.warn').textContent=warnText(p);mark()};
-$('prods').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const i=+e.target.closest('.prod').dataset.i,old=copy(A),p=A.products[i];
- if(a==='up'){A.products.splice(i,1);A.products.splice(i-1,0,p);say('順番を変えました',old)}
- if(a==='del'){A.products.splice(i,1);say('「'+p.name+'」を削除しました',old)}
- if(a==='calc'){calc(p);say('特別価格を計算しました',old)}
- mark();prodView()};
-$('calcAll').onclick=()=>{const old=copy(A);A.products.forEach(calc);mark();prodView();say('全商品の特別価格を計算しました',old)};
-$('add').onclick=()=>{A.products.push({id:'p'+Date.now(),on:true,cat:'',name:'',desc:'',price:null,sp:[null,null,null,null],url:''});mark();prodView();$('p'+(A.products.length-1)+'-name').focus()};
 $('newCamp').onclick=()=>{const old=copy(A);A.camp='c'+Date.now();mark();say('次に保存した設定から、全員がもう一度引けます',old)};
 $('undo').onclick=()=>{A=undoState;mark();adminView();say('元にもどしました')};
 $('try').onclick=()=>{trial=true;S=copy(A);cur=null;view()};
@@ -482,31 +510,34 @@ $('backAdmin').onclick=()=>{trial=false;S=LIVE;view()};
 $('dl').onclick=()=>{if(!A.weights.some(x=>+x>0)){say('出る割合がすべて0です');$('w0').focus();return}
  mark();const t='window.OMIKUJI='+JSON.stringify(A,null,1).replace(/</g,'\\u003c')+';\n';$('outText').value=t;$('out').hidden=false;
  let ok=true;try{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));a.href=u;a.download='settings.js';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000)}catch{ok=false}
- $('outMsg').textContent=(ok?'settings.js を保存します。ファイルが見つからないときは、下の中身をコピーして使ってください。':'この画面ではファイルを保存できません。下の中身をコピーしてください。')+(A.sample?' いまは「見本です」の表示が付いたままです。':'');
+ $('outMsg').textContent=(ok?'settings.js を保存します。ファイルが見つからないときは、下の中身をコピーして使ってください。':'この画面ではファイルを保存できません。下の中身をコピーしてください。');
  say('設定ファイルを作りました');$('out').scrollIntoView()};
 $('outCopy').onclick=async()=>say(await copyText($('outText').value,$('outText'))?'中身をコピーしました':'コピーできませんでした。文字を選んでコピーしてください');
 
 /* ---------- 画面の切りかえ ---------- */
 function view(){const k=location.hash==='#kanri'&&!trial;$('kanri').hidden=!k;$('play').hidden=k;$('trial').hidden=!trial;
- if(k){if(!A){const d=draft();A=d&&d.savedAt>=LIVE.savedAt?{...copy(DEF),...d}:copy(LIVE)}adminView();backups()}
- else{if(!trial){const w=draft();S=w&&w.savedAt>LIVE.savedAt?{...copy(DEF),...w}:LIVE;cur=load('omikuji-result');if(cur&&(!F[cur.f]||cur.camp!==S.camp||(S.limit==='daily'&&cur.date!==today())))cur=null}showPlay()}
- const d=!k&&!trial&&draft(),f=d&&d.savedAt>LIVE.savedAt;$('found').hidden=!f;if(f)$('foundText').textContent=`あなたが直した内容で表示しています（${when(d.savedAt)}、商品${d.products.length}件）。お客様にはまだ公開していません`;
+ if(k){invalidate();if(!A){const d=draft();A=d&&d.savedAt>=LIVE.savedAt?{...copy(DEF),...d}:copy(LIVE)}adminView();backups()}
+ else{if(!trial){const w=draft();S=w&&w.savedAt>LIVE.savedAt?{...copy(DEF),...w}:LIVE;cur=restoreResult()}showPlay()}
+ const d=!k&&!trial&&draft(),f=d&&d.savedAt>LIVE.savedAt;$('found').hidden=!f;if(f)$('foundText').textContent=`あなたが直した内容で表示しています（${when(d.savedAt)}、カード${d.cards.flat().length}枚）。まだ公開していません`;
  scrollTo(0,0)}
 $('fresh').onclick=()=>{if(drawing)return;cur=null;store('omikuji-result',null);view()};
 $('openDraft').onclick=()=>{location.hash='kanri'};
 let taps=0;$('brand').onclick=()=>{if(++taps>=5){taps=0;location.hash='kanri'}};
 addEventListener('hashchange',()=>{trial=false;S=LIVE;view()});
 async function sync(){
- if(!window.claude?.use)return;let db;try{db=await window.claude.use('db')}catch{}if(!db)return;const doc=db.doc('settings/draft');
+ if(!window.claude?.use)return;let db;try{db=await window.claude.use('db')}catch{}if(!db)return;const doc=db.doc('settings/omikuji2027');
  doc.onSnapshot(n=>{if(n.metadata?.fromCache)return;let d=null;try{d=n.exists?JSON.parse(n.data().json):null}catch{}
   DOC=doc;const mine=draft();push.sent=Math.max(push.sent,d?.savedAt||0);
-  if(good(d)&&(!mine||d.savedAt>mine.savedAt)){HOT=d;store('omikuji-draft',d);A=null;if(!trial&&!drawing)view()}else push();
+  if(good(d)&&(!mine||d.savedAt>mine.savedAt)){HOT=d;store('omikuji-draft-2027-v3',d);A=null;if(!trial&&!drawing)view()}else push();
  },()=>{});
 }
-const boot=()=>{if(window.OMIKUJI&&Array.isArray(window.OMIKUJI.products))LIVE={...copy(DEF),...window.OMIKUJI};S=LIVE;
+const boot=()=>{if(good(window.OMIKUJI))LIVE=upgrade(window.OMIKUJI);S=LIVE;
  const h=window.claude?.hot;let on=false;const start=d=>{if(on)return;on=true;if(good(d?.A))HOT=d.A;view();sync()};
  try{h?.snapshot?.(()=>A&&A.savedAt?{A}:{})}catch{}
  if(h?.ready){setTimeout(()=>start(h.data),1500);h.ready(start)}else start(h?.data)};
 const sc=document.createElement('script');sc.src='settings.js?v='+Date.now();sc.onload=sc.onerror=boot;document.head.append(sc);
 }
-</script></body></html>
+
+</script>
+</body>
+</html>
