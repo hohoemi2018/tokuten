@@ -116,6 +116,7 @@ button{cursor:pointer;min-height:44px}
 .ds{display:block;font-size:15px}
 .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:4px}
 .pr s{font-size:15px}.pr b{font-size:27px;font-weight:900;color:var(--red);line-height:1.2}
+.later{display:block;font-size:15px;font-weight:700}
 .pr i{font-style:normal;font-weight:700;background:var(--gold);padding:0 9px;border-radius:99px;font-size:14px}
 #ticket{outline:0}
 #ask{margin-top:34px;padding:22px 20px;background:var(--pale);border-radius:24px;text-align:center}#ask p{font-weight:700;word-break:auto-phrase;text-wrap:balance}#ask a{display:inline-block;text-decoration:none;margin-top:12px}
@@ -193,7 +194,7 @@ button{cursor:pointer;min-height:44px}
 const F=['大吉','中吉','小吉','吉'],COL=['#c42b43','#c2571a','#a8457e','#6d4a9c'],$=i=>document.getElementById(i);
 const DEF={
  "v": 2,
- "savedAt": 1798781446596,
+ "savedAt": 1798782977078,
  "camp": "2027-abe-30",
  "sample": false,
  "limit": "once",
@@ -295,7 +296,8 @@ const DEF={
     231000
    ],
    "url": "",
-   "plain": true
+   "plain": true,
+   "later": "1月8日からは330,000円"
   },
   {
    "id": "p-ai1y",
@@ -387,7 +389,7 @@ function giftView(){
  $('giftLead').textContent=same()?'新春特別価格です。どの運勢でも同じ価格です':F[cur.f]+'を引いたあなたへの特別価格です';
  document.querySelectorAll('[data-sample]').forEach(e=>e.hidden=!S.sample);
  $('list').innerHTML='<legend>お年玉</legend>'+g.map(p=>{const n=num(p.price),s=num(p.sp[cur.f]),off=!p.plain&&n>0&&s<n?Math.round((1-s/n)*100):0;
-  return `<label class="gift"><input type="radio" name="gift" value="${esc(p.id)}"><span>${p.cat?`<span class="cat">${esc(p.cat)}</span>`:''}<span class="nm">${esc(p.name)}</span>${p.desc?`<span class="ds">${esc(p.desc)}</span>`:''}<span class="pr">${off?`<s>通常 ${yen(n)}</s>`:''}<b>${s?yen(s):'無料'}</b>${off&&s?`<i>${off}%引き</i>`:''}</span></span></label>`}).join('');
+  return `<label class="gift"><input type="radio" name="gift" value="${esc(p.id)}"><span>${p.cat?`<span class="cat">${esc(p.cat)}</span>`:''}<span class="nm">${esc(p.name)}</span>${p.desc?`<span class="ds">${esc(p.desc)}</span>`:''}<span class="pr">${off?`<s>通常 ${yen(n)}</s>`:''}<b>${s?yen(s):'無料'}</b>${off&&s?`<i>${off}%引き</i>`:''}</span>${p.later?`<span class="later">${esc(p.later)}</span>`:''}</span></label>`}).join('');
  if(cur.gift)ticket();
 }
 const PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
@@ -440,7 +442,7 @@ function ratio(){const ok=A.weights.some(x=>+x>0),p=probs(A.weights);$('bar').in
 const warnText=p=>num(p.price)===null?'通常価格が空欄なので、この商品は表示されません':p.sp.some(x=>num(x)!==null&&num(x)>num(p.price))?'通常価格より高い特別価格があります':'';
 function prodView(){$('prods').innerHTML=A.products.map((p,i)=>`<div class="prod ${p.on?'':'off'}" data-i="${i}"><div class="row"><label class="ck"><input type="checkbox" id="p${i}-on" data-k="on" ${p.on?'checked':''}>お年玉に出す</label><button class="sub" data-a="up" ${i?'':'disabled'}>上へ</button><button class="sub" data-a="calc">割引率で計算</button><button class="sub" data-a="del">削除</button></div>
 <div class="g2"><label>商品名<input id="p${i}-name" data-k="name" value="${esc(p.name)}"></label><label>種類<input id="p${i}-cat" data-k="cat" value="${esc(p.cat)}"></label><label>説明<input id="p${i}-desc" data-k="desc" value="${esc(p.desc)}"></label><label>案内ページのURL（なくても可）<input id="p${i}-url" type="url" data-k="url" value="${esc(p.url)}"></label></div>
-<label>通常価格（円）<input id="p${i}-price" type="number" min="0" inputmode="numeric" data-k="price" value="${esc(p.price)}"></label><label class="ck"><input type="checkbox" id="p${i}-plain" data-k="plain" ${p.plain?'checked':''}>お客様に通常価格と割引率を見せない（特別価格だけ出す）</label>
+<label>通常価格（円）<input id="p${i}-price" type="number" min="0" inputmode="numeric" data-k="price" value="${esc(p.price)}"></label><label class="ck"><input type="checkbox" id="p${i}-plain" data-k="plain" ${p.plain?'checked':''}>お客様に通常価格と割引率を見せない（特別価格だけ出す）</label><label>期間が終わったあとの価格の案内（必ずその価格で売る場合だけ）<input id="p${i}-later" data-k="later" value="${esc(p.later)}"></label>
 <div class="g4">${F.map((f,j)=>`<label>${f}の特別価格<input id="p${i}-s${j}" type="number" min="0" inputmode="numeric" data-s="${j}" value="${esc(p.sp[j])}"></label>`).join('')}</div><p class="warn">${warnText(p)}</p></div>`).join('')}
 const SIMPLE=['limit','deadline','line','keyword','brand','note','wish','ask'];
 function adminView(){
