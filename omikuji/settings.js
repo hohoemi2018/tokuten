@@ -1,6 +1,6 @@
 window.OMIKUJI={
  "v": 2,
- "savedAt": 1798782626604,
+ "savedAt": 1798783103147,
  "camp": "2027-abe-30",
  "sample": false,
  "limit": "once",
@@ -102,7 +102,8 @@ window.OMIKUJI={
     231000
    ],
    "url": "",
-   "plain": true
+   "plain": true,
+   "later": "1月8日からは330,000円"
   },
   {
    "id": "p-ai1y",
